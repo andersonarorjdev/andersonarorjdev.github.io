@@ -1,1 +1,546 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="shortcut icon" href="./icons/shortcouticon.png"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="author" content="Anderson Junior"><meta name="description" content="Anderson Junior FullStack Developer"><meta name="keywords" content="developer, sites, web, reactjs, php"><meta name="description" content="Anderson Junior's web site, Visite ME! 😉"/><link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="manifest" href="/manifest.json"/><title>Anderson Junior - Fullstack developer</title><link href="/static/css/main.8aea7da9.chunk.css" rel="stylesheet"></head><body><noscript>Você precisa habilitar o Javascript para poder ver esse site ;)</noscript><div id="root"></div><script>!function(e){function t(t){for(var n,l,i=t[0],a=t[1],p=t[2],c=0,s=[];c<i.length;c++)l=i[c],Object.prototype.hasOwnProperty.call(o,l)&&o[l]&&s.push(o[l][0]),o[l]=0;for(n in a)Object.prototype.hasOwnProperty.call(a,n)&&(e[n]=a[n]);for(f&&f(t);s.length;)s.shift()();return u.push.apply(u,p||[]),r()}function r(){for(var e,t=0;t<u.length;t++){for(var r=u[t],n=!0,i=1;i<r.length;i++){var a=r[i];0!==o[a]&&(n=!1)}n&&(u.splice(t--,1),e=l(l.s=r[0]))}return e}var n={},o={1:0},u=[];function l(t){if(n[t])return n[t].exports;var r=n[t]={i:t,l:!1,exports:{}};return e[t].call(r.exports,r,r.exports,l),r.l=!0,r.exports}l.m=e,l.c=n,l.d=function(e,t,r){l.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},l.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},l.t=function(e,t){if(1&t&&(e=l(e)),8&t)return e;if(4&t&&"object"==typeof e&&e&&e.__esModule)return e;var r=Object.create(null);if(l.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:e}),2&t&&"string"!=typeof e)for(var n in e)l.d(r,n,function(t){return e[t]}.bind(null,n));return r},l.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return l.d(t,"a",t),t},l.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},l.p="/";var i=this["webpackJsonpsite-pessoal"]=this["webpackJsonpsite-pessoal"]||[],a=i.push.bind(i);i.push=t,i=i.slice();for(var p=0;p<i.length;p++)t(i[p]);var f=a;r()}([])</script><script src="/static/js/2.cac88fbd.chunk.js"></script><script src="/static/js/main.7c6b74f9.chunk.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Anderson Rodrigues — Senior MarTech &amp; Tracking Engineer</title>
+<meta name="description" id="metaDesc" content="Measurement architecture, server-side tracking and attribution. GA4, GTM Web and Server-Side, Meta CAPI, Adobe Launch. Remote B2B contractor based in Brazil.">
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --surface2:#fbfbfd; --text:#1d1d1f; --muted:#6e6e73;
+  --accent:#0066cc; --accent-fill:#0071e3; --border:rgba(0,0,0,.08);
+  --glass:rgba(251,251,253,.72); --shadow:0 4px 24px rgba(0,0,0,.06);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.12);
+  --radius:20px;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --spot:rgba(0,113,227,.10);
+  --chip:rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000;--surface:#1d1d1f;--surface2:#161617;--text:#f5f5f7;--muted:#a1a1a6;
+  --accent:#2997ff;--border:rgba(255,255,255,.12);--glass:rgba(22,22,23,.72);--shadow:none;
+  --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+  --spot:rgba(41,151,255,.14);--chip:rgba(255,255,255,.08);}
+}
+html[data-theme="dark"]{--bg:#000;--surface:#1d1d1f;--surface2:#161617;--text:#f5f5f7;--muted:#a1a1a6;--accent:#2997ff;--border:rgba(255,255,255,.12);--glass:rgba(22,22,23,.72);--shadow:none;--shadow-lg:0 24px 60px rgba(0,0,0,.55);--spot:rgba(41,151,255,.14);--chip:rgba(255,255,255,.08);}
+html[data-theme="light"]{--bg:#f5f5f7;--surface:#fff;--surface2:#fbfbfd;--text:#1d1d1f;--muted:#6e6e73;--accent:#0066cc;--border:rgba(0,0,0,.08);--glass:rgba(251,251,253,.72);--shadow:0 4px 24px rgba(0,0,0,.06);--shadow-lg:0 24px 60px rgba(0,0,0,.12);--spot:rgba(0,113,227,.10);--chip:rgba(0,0,0,.05);}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5;transition:background .4s ease,color .4s ease}
+::selection{background:var(--accent-fill);color:#fff}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+
+nav{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1440px;margin:0 auto;padding:14px clamp(20px,4vw,64px);display:flex;align-items:center;gap:28px}
+.brand{font-weight:600;font-size:17px;color:var(--text);letter-spacing:-.01em}
+.brand b{font-weight:700}
+.nav-links{margin-left:auto;display:flex;gap:26px;font-size:14px;align-items:center}
+.nav-links a{color:var(--text);opacity:.85;transition:opacity .2s}
+.nav-links a:hover{opacity:1;text-decoration:none}
+.theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:980px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:transform .2s}
+.theme-btn:hover{transform:scale(1.05)}
+main{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px) 80px}
+
+/* hero */
+.hero{padding:clamp(64px,9vw,112px) 0 40px;text-align:center}
+.hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
+.hero>*:nth-child(6){animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;color:var(--accent);font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.04em;
+  text-transform:uppercase;padding:8px 18px;border:1px solid var(--border);border-radius:980px;
+  background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.03em;font-weight:700;
+  max-width:1080px;margin:28px auto 26px;text-wrap:balance}
+h1 .grad{color:var(--accent)}
+.sub{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:68ch;margin:0 auto 38px;line-height:1.45;text-wrap:pretty}
+.ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent-fill);color:#fff;border-radius:980px;
+  padding:15px 30px;font-size:17px;font-weight:500;transition:transform .25s cubic-bezier(.2,.7,.2,1),filter .25s,box-shadow .25s;
+  box-shadow:0 8px 28px rgba(0,113,227,.30)}
+.btn:hover{text-decoration:none;filter:brightness(1.08);transform:translateY(-2px) scale(1.02)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--glass);color:var(--accent);border:1px solid var(--border);box-shadow:none;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.meta{margin-top:28px;color:var(--muted);font-size:13px;font-family:var(--mono);letter-spacing:.01em}
+
+/* signal path */
+.signal{margin:64px auto 0;max-width:1080px;background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius);padding:34px clamp(20px,4vw,48px);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:var(--shadow)}
+.signal-cap{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.path{position:relative;display:flex;justify-content:space-between;align-items:flex-start}
+.path::before{content:"";position:absolute;left:6%;right:6%;top:9px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--border) 8%,var(--border) 92%,transparent)}
+.path .pulse{position:absolute;top:5px;left:6%;width:10px;height:10px;border-radius:50%;
+  background:var(--accent-fill);box-shadow:0 0 0 5px var(--spot),0 0 18px var(--accent-fill);
+  animation:travel 7s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes travel{0%{left:6%;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(94% - 10px);opacity:0}}
+.node{position:relative;width:20%;text-align:center}
+.node i{display:block;width:20px;height:20px;margin:0 auto 12px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--accent-fill);position:relative;z-index:1}
+.node b{display:block;font-size:15px;letter-spacing:-.01em}
+.node span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* stack index */
+.stack{margin:56px auto 0;max-width:1080px;text-align:left;border-top:1px solid var(--border)}
+.stack-row{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px 4px;border-bottom:1px solid var(--border);align-items:baseline}
+.stack-row dt{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stack-row dd{font-size:15.5px;color:var(--text)}
+@media(max-width:640px){.stack-row{grid-template-columns:1fr;gap:4px}}
+
+/* sections */
+section{margin-top:104px;scroll-margin-top:92px}
+header.hero{scroll-margin-top:92px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.lang-btn[aria-pressed="true"]{background:var(--accent-fill);color:#fff;border-color:transparent}
+.lang-btn[aria-pressed="true"] b{color:#fff}
+.sec-kicker{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.sec-head{font-size:clamp(32px,4.2vw,50px);letter-spacing:-.025em;font-weight:700;margin-bottom:10px;text-wrap:balance}
+.sec-sub{color:var(--muted);font-size:18px;margin-bottom:36px;max-width:68ch;line-height:1.5}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{position:relative;background:var(--surface);border-radius:var(--radius);padding:38px;box-shadow:var(--shadow);
+  border:1px solid var(--border);overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 65%)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card:hover::before{opacity:1}
+.card h3{font-size:25px;letter-spacing:-.015em;margin-bottom:10px;position:relative}
+.card p{color:var(--muted);font-size:17px;position:relative}
+.span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}.span6{grid-column:span 6}
+.tag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;position:relative}
+.work .card p{font-size:17px}
+.proof{margin-top:22px;padding-top:18px;border-top:1px solid var(--border);display:grid;gap:8px;position:relative}
+.proof div{display:flex;gap:14px;font-size:13.5px}
+.proof dt{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);min-width:92px;padding-top:2px}
+.proof dd{color:var(--text)}
+.card .more{display:inline-block;margin-top:18px;font-weight:500;position:relative}
+.card .more::after{content:" →";transition:margin .2s}
+.card:hover .more::after{margin-left:4px}
+
+/* scroll reveal */
+html.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+.bento .reveal:nth-child(2){transition-delay:.07s}.bento .reveal:nth-child(3){transition-delay:.14s}
+.bento .reveal:nth-child(4){transition-delay:.21s}.bento .reveal:nth-child(5){transition-delay:.28s}
+.bento .reveal:nth-child(6){transition-delay:.35s}
+
+/* offer */
+.offer{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.offer .card{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.offer ul{list-style:none;color:var(--muted);font-size:17px;display:grid;gap:12px;position:relative}
+.offer li{padding-left:30px;position:relative}
+.offer li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.contact{text-align:center;padding:clamp(56px,8vw,88px) 36px}
+.contact h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.025em;margin-bottom:16px;text-wrap:balance}
+.contact p{color:var(--muted);font-size:19px;margin-bottom:34px}
+footer{border-top:1px solid var(--border);padding:28px clamp(20px,4vw,64px);
+  color:var(--muted);font-size:13px;max-width:1440px;margin:0 auto;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){
+  .span3,.span2,.span4{grid-column:span 6}
+  .offer{grid-template-columns:1fr}
+  .nav-links a:not(.keep){display:none}
+  .card{padding:30px}
+  section{margin-top:72px}
+  .node b{font-size:13px}.node span{display:none}
+}
+
+/* language toggle */
+.lang-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:980px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:var(--mono);transition:transform .2s}
+.lang-btn:hover{transform:scale(1.05)}
+.lang-btn b{color:var(--accent)}
+/* steps / fit / faq / symptoms */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.step-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;display:block}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.fit ul,.symptoms{list-style:none;display:grid;gap:12px;color:var(--muted);font-size:16.5px;position:relative}
+.fit li,.symptoms li{padding-left:30px;position:relative}
+.fit .yes li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.fit .no li::before{content:"—";position:absolute;left:0;color:var(--muted);font-weight:700}
+.symptoms li::before{content:"?";position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-weight:700}
+.faq{margin-top:20px;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 30px;box-shadow:var(--shadow)}
+.faq summary{font-size:18px;font-weight:600;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--accent);font-weight:500}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);font-size:16.5px;margin-top:12px;max-width:68ch}
+.subhead{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;font-weight:700;margin:56px 0 8px}
+.subhead-sub{color:var(--muted);font-size:17px;margin-bottom:24px;max-width:68ch}
+@media(max-width:900px){.steps,.fit{grid-template-columns:1fr}}
+
+/* icons + visuals + form */
+.icon{width:46px;height:46px;border-radius:13px;background:var(--chip);display:flex;align-items:center;justify-content:center;margin-bottom:18px;position:relative;color:var(--accent)}
+.icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.node .chip{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:980px;padding:3px 10px;background:var(--surface)}
+.dedup{margin-top:24px;border-top:1px solid var(--border);padding-top:22px;position:relative}
+.dedup-cap{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.dedup-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.evt{font-family:var(--mono);font-size:12.5px;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--surface2);color:var(--text)}
+.evt b{color:var(--accent)}
+.dedup .arrow{color:var(--muted);font-size:18px}
+.evt.result{border-color:var(--accent-fill);color:var(--accent);font-weight:600}
+form.contact-form{margin-top:36px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.contact-form .full{grid-column:1/-1}
+.contact-form label{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:13px 16px}
+.contact-form textarea{min-height:118px;resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{outline:3px solid var(--spot);border-color:var(--accent)}
+.form-note{grid-column:1/-1;color:var(--muted);font-size:13.5px}
+.form-status{grid-column:1/-1;font-size:15px;min-height:1.4em}
+.form-status.err{color:#d70015}
+html[data-theme="dark"] .form-status.err{color:#ff6961}
+@media(max-width:700px){form.contact-form{grid-template-columns:1fr}.node .chip{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <span class="brand">Anderson <b>Rodrigues</b></span>
+  <div class="nav-links">
+    <a href="#work">Work</a><a href="#artifacts">Artifacts</a><a href="#diagnostic">Diagnostic</a>
+    <a class="keep" href="#contact">Contact</a>
+    <button class="lang-btn" id="langENBtn" type="button" aria-pressed="true">EN</button><button class="lang-btn" id="langPTBtn" type="button" aria-pressed="false">PT-BR</button>
+    <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+  </div>
+</div></nav>
+
+<main>
+  <header class="hero">
+    <p class="eyebrow">Senior MarTech &amp; Tracking Engineer · Measurement Architecture</p>
+    <h1>When a customer pays, can you follow that purchase from your backend to <span class="grad">GA4 and Meta?</span></h1>
+    <p class="sub">I'm Anderson Rodrigues, a Senior MarTech &amp; Tracking Engineer based in Brazil, working remotely with national and international teams as a B2B contractor. I design, implement and troubleshoot measurement architecture across web, server-side and mobile, so conversion signals stay complete, deduplicated and governed.</p>
+    <div class="ctas">
+      <a class="btn" href="#diagnostic">Request the diagnostic scope</a>
+      <a class="btn ghost" href="#work">See selected work</a>
+    </div>
+    <p class="meta">Remote, Brazil · B2B contractor · English: professional working proficiency</p>
+
+    <div class="signal" aria-hidden="true">
+      <p class="signal-cap">One conversion, traced end to end</p>
+      <div class="path">
+        <span class="pulse"></span>
+        <div class="node"><i></i><b>Click</b><span>UTMs &amp; click IDs</span><span class="chip">gclid · fbclid</span></div>
+        <div class="node"><i></i><b>Checkout</b><span>Web &amp; app events</span><span class="chip">add_to_cart</span></div>
+        <div class="node"><i></i><b>Backend</b><span>Canonical event</span><span class="chip">transaction_id</span></div>
+        <div class="node"><i></i><b>Server-side</b><span>sGTM · deduplication</span><span class="chip">event_id match</span></div>
+        <div class="node"><i></i><b>GA4 &amp; Meta</b><span>Complete signal</span><span class="chip">1 conversion</span></div>
+      </div>
+    </div>
+
+    <dl class="stack" aria-label="Core stack">
+      <div class="stack-row"><dt>Web &amp; server-side</dt><dd>GA4 · GTM Web · Server-Side GTM · Stape · Meta CAPI · Google Ads · TikTok Events API</dd></div>
+      <div class="stack-row"><dt>Adobe</dt><dd>Adobe Analytics · Adobe Launch / Web SDK</dd></div>
+      <div class="stack-row"><dt>Mobile &amp; CDP</dt><dd>Firebase · AppsFlyer · Adjust · Singular · Segment · Insider</dd></div>
+      <div class="stack-row"><dt>Practice</dt><dd>Attribution · Deduplication · Consent &amp; PII governance · QA</dd></div>
+    </dl>
+  </header>
+
+  <section id="what">
+    <p class="sec-kicker reveal">01 — What I do</p>
+    <h2 class="sec-head reveal">What I do</h2>
+    <p class="sec-sub reveal">Measurement that survives the journey: from the click, through checkout and backend, to the platforms that optimize your media.</p>
+    <div class="bento">
+      <article class="card span3 reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.2 11l9.4-3.8M7.2 13l9.4 3.8"/></svg></span><span class="tag">Architecture</span>
+        <h3>Measurement architecture</h3>
+        <p>Tracking plans, event and dataLayer design, and the translation of business questions into collection specifications engineering can implement.</p></article>
+      <article class="card span3 reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span class="tag">Server-side</span>
+        <h3>Server-side tracking</h3>
+        <p>GTM Web and Server-Side with Stape, GA4, Meta CAPI, Google Ads and TikTok server-side conversions, with client/server deduplication.</p></article>
+      <article class="card span2 reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M6 16.5v-4a3 3 0 0 1 3-3h4a3 3 0 0 0 3-3" stroke-dasharray="3 3"/></svg></span><span class="tag">Attribution</span>
+        <h3>Attribution continuity</h3>
+        <p>UTM and click-ID persistence (gclid, fbclid, ttclid, msclkid) and identity stitching across domains, apps and backend lifecycle states.</p></article>
+      <article class="card span2 reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 18h-5.2L12 12.6 8.2 21H3z"/></svg></span><span class="tag">Adobe</span>
+        <h3>Adobe measurement</h3>
+        <p>Adobe Analytics, Adobe Launch / Web SDK implementation, troubleshooting and QA across web and mobile.</p></article>
+      <article class="card span2 reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="tag">Mobile</span>
+        <h3>Mobile measurement</h3>
+        <p>Firebase Analytics and MMPs (AppsFlyer, Adjust, Singular), unified taxonomy between app and web, SDK instrumentation.</p></article>
+      <article class="card span6 reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span><span class="tag">Governance</span>
+        <h3>Governance and QA</h3>
+        <p>Consent and PII governance with OneTrust, payload validation, regression checks and technical handoff documentation. Every implementation ships with the evidence to trust it.</p></article>
+    </div>
+  </section>
+
+  <section id="symptoms">
+    <p class="sec-kicker reveal">02 — Signal loss symptoms</p>
+    <h2 class="sec-head reveal">Recognize any of these?</h2>
+    <p class="sec-sub reveal">These are the symptoms I diagnose. Recognizing one is not a verdict on your setup — it is where the investigation starts.</p>
+    <div class="bento">
+      <article class="card span4 reveal"><span class="tag">Checklist</span>
+        <ul class="symptoms">
+          <li>GA4 and the ad platforms disagree on how many conversions happened</li>
+          <li>Pixel and Conversions API events arrive duplicated, or one of them never arrives</li>
+          <li>UTMs and click IDs disappear between the landing page, another domain and checkout</li>
+          <li>Purchase events without a transaction_id, so deduplication has nothing to hold on to</li>
+          <li>Consent choices silently switching measurement off, with no visibility into the impact</li>
+          <li>Backend confirms the payment, but the conversion never reaches GA4 or Meta</li>
+        </ul></article>
+      <article class="card span2 reveal"><span class="tag">What you get</span>
+        <h3>Architecture, implementation, validation</h3>
+        <p>From the tracking plan and event design, through GTM, server-side and Adobe implementation, to QA evidence that the signal arriving at each platform is complete and deduplicated.</p><div class="dedup" aria-hidden="true">
+          <p class="dedup-cap">Deduplication, visualized</p>
+          <div class="dedup-row">
+            <span class="evt">browser · purchase · <b>event_id 8f2…</b></span>
+            <span class="evt">server · purchase · <b>event_id 8f2…</b></span>
+            <span class="arrow">→</span>
+            <span class="evt result">1 conversion</span>
+          </div>
+        </div></article>
+    </div>
+  </section>
+
+  <section id="work" class="work">
+    <p class="sec-kicker reveal">03 — Selected work</p>
+    <h2 class="sec-head reveal">Selected work</h2>
+    <p class="sec-sub reveal">Client names are anonymized by sector. The architecture is the point.</p>
+    <div class="bento">
+      <article class="card span4 reveal"><span class="tag">Global financial operation · Multi-domain</span>
+        <h3>Backend-owned canonical deposit event</h3>
+        <p>Audited the signup-to-first-deposit journey and designed a backend-owned canonical deposit event: is_first flag, UUID deduplication, transaction_id, authenticated retry and fan-out to Meta CAPI, Google Ads, TikTok, GA4 and BigQuery. Delivered the engineering input pack and the tracking data and PII inventory.</p>
+        <dl class="proof"><div><dt>Scope</dt><dd>Signup → first deposit, multi-domain</dd></div>
+        <div><dt>Design</dt><dd>Canonical event · is_first · UUID dedup · transaction_id</dd></div>
+        <div><dt>Fan-out</dt><dd>Meta CAPI · Google Ads · TikTok · GA4 · BigQuery</dd></div></dl></article>
+      <article class="card span2 reveal"><span class="tag">International e-commerce</span>
+        <h3>Shopify &amp; WooCommerce server-side</h3>
+        <p>Implemented and troubleshot the GTM Web + Server-Side GTM + Stape pipeline for GA4, Meta CAPI and Google Ads: checkout sandbox capture, UTM and session persistence, subscription events, competing-plugin conflicts and event taxonomy standardization, with documented handoff.</p>
+        <dl class="proof"><div><dt>Pipeline</dt><dd>GTM Web + sGTM + Stape</dd></div>
+        <div><dt>Destinations</dt><dd>GA4 · Meta CAPI · Google Ads</dd></div></dl></article>
+      <article class="card span6 reveal"><span class="tag">Enterprise consulting · Four years</span>
+        <h3>Large-scale measurement programs</h3>
+        <p>Tech Solutions Engineer for large-scale programs across financial services, telecom, retail, delivery and education: Adobe-to-Google migration automation with Python and the Adobe Launch API, mobile measurement architecture and proprietary SDKs, CDP implementation (Segment, Insider) and consent governance.</p>
+        <dl class="proof"><div><dt>Sectors</dt><dd>Financial services · Telecom · Retail · Delivery · Education</dd></div>
+        <div><dt>Practice</dt><dd>Adobe → Google migration automation · Mobile SDKs · CDPs · Governance</dd></div></dl></article>
+    </div>
+  </section>
+
+  <section id="artifacts">
+    <p class="sec-kicker reveal">04 — Public artifacts</p>
+    <h2 class="sec-head reveal">Public artifacts</h2>
+    <p class="sec-sub reveal">Work you can inspect, without an NDA in the way.</p>
+    <div class="bento">
+      <article class="card span3 reveal"><span class="tag">GTM template · JavaScript</span>
+        <h3>Canonical Attribution Resolver</h3>
+        <p>JavaScript in GTM template format for UTM and click-ID persistence (gclid, gbraid, wbraid, fbclid, msclkid, ttclid, li_fat_id), created during the Stape selection process.</p>
+        <dl class="proof"><div><dt>Inspect</dt><dd>Public repository — template code and click-ID handling</dd></div></dl>
+        <a class="more" target="_blank" rel="noopener" href="https://github.com/andersonarorjdev/Canonical-Attribution-Resolver">View on GitHub</a></article>
+      <article class="card span3 reveal"><span class="tag">Technical case · GA4 + GTM</span>
+        <h3>GA4 + GTM implementation case</h3>
+        <p>A public implementation case in JSON and JavaScript, published on GitHub Pages.</p>
+        <dl class="proof"><div><dt>Inspect</dt><dd>Public repository — GTM JSON and JavaScript</dd></div></dl>
+        <a class="more" target="_blank" rel="noopener" href="https://github.com/andersonarorjdev/CaseDP6">View on GitHub</a></article>
+    </div>
+  </section>
+
+  <section id="diagnostic">
+    <p class="sec-kicker reveal">05 — Conversion Journey Diagnostic</p>
+    <h2 class="sec-head reveal">Conversion Journey Diagnostic</h2>
+    <p class="sec-sub reveal">When a customer pays, can you follow that purchase from your backend to GA4 and Meta? If the answer is “not exactly”, the diagnostic finds where it breaks.</p>
+    <div class="offer">
+      <article class="card reveal">
+        <span class="tag">Fixed scope</span>
+        <ul>
+          <li>One critical conversion journey, traced end to end</li>
+          <li>One authorized test transaction</li>
+          <li>One-page report naming the exact point where the signal is lost, duplicated or detached from its origin</li>
+          <li>The fix, if you want it, is scoped separately</li>
+        </ul>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Scope on request</span>
+        <h3>One journey, one answer</h3>
+        <p>No open-ended audit, no tool list. Tell me the journey that matters and I will reply with the fixed scope and investment for your case.</p>
+        <p><a class="btn" id="scopeMail" href="mailto:anderson.r.o.r.jr@gmail.com?subject=Conversion%20Journey%20Diagnostic%20—%20scope%20request">Request scope by email</a></p>
+      </article>
+    </div>
+    <h3 class="subhead reveal">How it works</h3>
+    <p class="subhead-sub reveal">Three steps, fixed scope, no open-ended audit.</p>
+    <div class="steps">
+      <article class="card reveal"><span class="step-num">Step 1</span><h3>Booking</h3>
+        <p>We agree on the one critical journey and the access needed, and reserve the diagnostic window.</p></article>
+      <article class="card reveal"><span class="step-num">Step 2</span><h3>Authorized test transaction</h3>
+        <p>One authorized test transaction is traced end to end: click, checkout, backend, server-side routing and each destination platform.</p></article>
+      <article class="card reveal"><span class="step-num">Step 3</span><h3>One-page report</h3>
+        <p>You receive a one-page report naming the exact point where the signal is lost, duplicated or detached from its origin — and what fixing it involves.</p></article>
+    </div>
+
+    <h3 class="subhead reveal">Who it is for</h3>
+    <div class="fit">
+      <article class="card yes reveal"><span class="tag">Good fit</span>
+        <ul>
+          <li>E-commerce and SaaS operations running paid media with their own checkout</li>
+          <li>Teams optimizing campaigns on GA4, Meta or Google Ads signals they cannot fully trust</li>
+          <li>Agencies that need a technical measurement arm for critical accounts</li>
+        </ul></article>
+      <article class="card no reveal"><span class="tag">Not a fit</span>
+        <ul>
+          <li>Installing a single pixel or tag, with no journey to trace</li>
+          <li>Media buying, creative or landing-page work</li>
+          <li>Open-ended audits with no defined conversion journey</li>
+        </ul></article>
+    </div>
+
+    <h3 class="subhead reveal">Frequently asked questions</h3>
+    <div class="faq">
+      <details class="reveal"><summary>What access do you need?</summary>
+        <p>Read access to the tag manager, analytics and ad platform accounts involved in the journey, plus authorization for one test transaction. No production changes are made during the diagnostic.</p></details>
+      <details class="reveal"><summary>How long does it take?</summary>
+        <p>The scope is fixed and the window is agreed at booking, based on the journey and access readiness. I do not promise a generic deadline before seeing the setup — the agreed window is part of the scope you approve.</p></details>
+      <details class="reveal"><summary>What if you find no break?</summary>
+        <p>Then the report says so, with the evidence from the traced transaction. Knowing the signal is complete and deduplicated is also an answer — it lets you scale media spend on data you can defend.</p></details>
+      <details class="reveal"><summary>Do you also fix what you find?</summary>
+        <p>Yes, as a separately scoped engagement: architecture, implementation and QA validation, quoted from the diagnostic findings so the fix is priced on evidence, not on guesses.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <article class="card contact reveal">
+      <h2>Let's make your conversions traceable.</h2>
+      <p>Remote B2B engagements, national and international, from Maringá, PR, Brazil.</p>
+      <div class="ctas">
+        <a class="btn" href="mailto:anderson.r.o.r.jr@gmail.com">anderson.r.o.r.jr@gmail.com</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.linkedin.com/in/andersonarorjdev">LinkedIn</a>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div><label for="fName">Name</label><input id="fName" name="name" type="text" autocomplete="name" data-ph-en="Your name" data-ph-pt="Seu nome" placeholder="Your name"></div>
+        <div><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" data-ph-en="you@company.com" data-ph-pt="voce@empresa.com" placeholder="you@company.com"></div>
+        <div><label for="fCompany">Company</label><input id="fCompany" name="company" type="text" autocomplete="organization" data-ph-en="Company / store / agency" data-ph-pt="Empresa / loja / agência" placeholder="Company / store / agency"></div>
+        <div><label for="fJourney">Journey or challenge</label><input id="fJourney" name="journey" type="text" data-ph-en="E.g. Shopify checkout → GA4 and Meta" data-ph-pt="Ex.: checkout Shopify → GA4 e Meta" placeholder="E.g. Shopify checkout → GA4 and Meta"></div>
+        <div class="full"><label for="fMessage">Message</label><textarea id="fMessage" name="message" data-ph-en="What signal do you not trust today, and where does it break?" data-ph-pt="Qual sinal você não confia hoje, e onde ele quebra?" placeholder="What signal do you not trust today, and where does it break?"></textarea></div>
+        <p class="form-note">Submitting opens your email client with the message addressed to anderson.r.o.r.jr@gmail.com, ready to send. Nothing is sent from this page itself.</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <div class="full"><button class="btn" type="submit" id="formSubmit">Send by email</button>
+        <a class="btn ghost" id="formMailLink" href="mailto:anderson.r.o.r.jr@gmail.com" hidden>Open the composed email</a></div>
+      </form>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Anderson Rodrigues — Senior MarTech &amp; Tracking Engineer | Measurement Architecture</span>
+  <span>Remote from Maringá, PR, Brazil</span>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn');
+  function current(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(t)return t;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  }
+  function label(){var pt2=(typeof lang!=='undefined'&&lang==='pt');btn.textContent=current()==='dark'?(pt2?'Claro':'Light'):(pt2?'Escuro':'Dark');}
+  btn.addEventListener('click',function(){
+    document.documentElement.setAttribute('data-theme',current()==='dark'?'light':'dark');
+    label();
+  });
+  label();
+
+
+  /* language PT-BR / EN */
+  var PT={"Work": "Trabalhos", "Artifacts": "Artefatos", "Diagnostic": "Diagnóstico", "Contact": "Contato", "Senior MarTech & Tracking Engineer · Measurement Architecture": "Senior MarTech & Tracking Engineer · Arquitetura de Mensuração", "I'm Anderson Rodrigues, a Senior MarTech & Tracking Engineer based in Brazil, working remotely with national and international teams as a B2B contractor. I design, implement and troubleshoot measurement architecture across web, server-side and mobile, so conversion signals stay complete, deduplicated and governed.": "Sou Anderson Rodrigues, Senior MarTech & Tracking Engineer no Brasil, atuando remotamente com times nacionais e internacionais como contractor B2B. Desenho, implemento e faço troubleshooting de arquitetura de mensuração em web, server-side e mobile, para o sinal de conversão chegar completo, deduplicado e governado.", "Request the diagnostic scope": "Pedir o escopo do diagnóstico", "See selected work": "Ver trabalhos selecionados", "Remote, Brazil · B2B contractor · English: professional working proficiency": "Remoto, Brasil · Contractor B2B · Inglês: proficiência profissional", "One conversion, traced end to end": "Uma conversão, rastreada de ponta a ponta", "Click": "Clique", "UTMs & click IDs": "UTMs e click IDs", "Checkout": "Checkout", "Web & app events": "Eventos web e app", "Backend": "Backend", "Canonical event": "Evento canônico", "Server-side": "Server-side", "sGTM · deduplication": "sGTM · deduplicação", "GA4 & Meta": "GA4 e Meta", "Complete signal": "Sinal completo", "Web & server-side": "Web e server-side", "Mobile & CDP": "Mobile e CDP", "Practice": "Prática", "Attribution · Deduplication · Consent & PII governance · QA": "Atribuição · Deduplicação · Governança de consentimento e PII · QA", "01 — What I do": "01 — O que eu faço", "What I do": "O que eu faço", "Measurement that survives the journey: from the click, through checkout and backend, to the platforms that optimize your media.": "Mensuração que sobrevive à jornada: do clique, passando por checkout e backend, até as plataformas que otimizam sua mídia.", "Architecture": "Arquitetura", "Measurement architecture": "Arquitetura de mensuração", "Tracking plans, event and dataLayer design, and the translation of business questions into collection specifications engineering can implement.": "Planos de tracking, desenho de eventos e dataLayer, e a tradução de perguntas de negócio em especificações de coleta que a engenharia consegue implementar.", "Server-side tracking": "Tracking server-side", "GTM Web and Server-Side with Stape, GA4, Meta CAPI, Google Ads and TikTok server-side conversions, with client/server deduplication.": "GTM Web e Server-Side com Stape, GA4, Meta CAPI, conversões server-side de Google Ads e TikTok, com deduplicação client/server.", "Attribution": "Atribuição", "Attribution continuity": "Continuidade de atribuição", "UTM and click-ID persistence (gclid, fbclid, ttclid, msclkid) and identity stitching across domains, apps and backend lifecycle states.": "Persistência de UTMs e click IDs (gclid, fbclid, ttclid, msclkid) e costura de identidade entre domínios, apps e estados de ciclo de vida no backend.", "Adobe measurement": "Mensuração Adobe", "Adobe Analytics, Adobe Launch / Web SDK implementation, troubleshooting and QA across web and mobile.": "Adobe Analytics, implementação de Adobe Launch / Web SDK, troubleshooting e QA em web e mobile.", "Mobile": "Mobile", "Mobile measurement": "Mensuração mobile", "Firebase Analytics and MMPs (AppsFlyer, Adjust, Singular), unified taxonomy between app and web, SDK instrumentation.": "Firebase Analytics e MMPs (AppsFlyer, Adjust, Singular), taxonomia unificada entre app e web, instrumentação de SDKs.", "Governance": "Governança", "Governance and QA": "Governança e QA", "Consent and PII governance with OneTrust, payload validation, regression checks and technical handoff documentation. Every implementation ships with the evidence to trust it.": "Governança de consentimento e PII com OneTrust, validação de payloads, checagens de regressão e documentação de handoff técnico. Toda implementação é entregue com a evidência para confiar nela.", "02 — Signal loss symptoms": "02 — Sintomas de perda de sinal", "Recognize any of these?": "Reconhece algum destes?", "These are the symptoms I diagnose. Recognizing one is not a verdict on your setup — it is where the investigation starts.": "Estes são os sintomas que eu diagnostico. Reconhecer um deles não é um veredito sobre a sua operação — é onde a investigação começa.", "Checklist": "Checklist", "GA4 and the ad platforms disagree on how many conversions happened": "GA4 e as plataformas de mídia divergem sobre quantas conversões aconteceram", "Pixel and Conversions API events arrive duplicated, or one of them never arrives": "Eventos de Pixel e API de Conversões chegam duplicados, ou um deles nunca chega", "UTMs and click IDs disappear between the landing page, another domain and checkout": "UTMs e click IDs somem entre a landing page, outro domínio e o checkout", "Purchase events without a transaction_id, so deduplication has nothing to hold on to": "Eventos de compra sem transaction_id, sem base para a deduplicação se apoiar", "Consent choices silently switching measurement off, with no visibility into the impact": "Escolhas de consentimento desligando a mensuração em silêncio, sem visibilidade do impacto", "Backend confirms the payment, but the conversion never reaches GA4 or Meta": "O backend confirma o pagamento, mas a conversão nunca chega ao GA4 ou à Meta", "What you get": "O que você recebe", "Architecture, implementation, validation": "Arquitetura, implementação, validação", "From the tracking plan and event design, through GTM, server-side and Adobe implementation, to QA evidence that the signal arriving at each platform is complete and deduplicated.": "Do plano de tracking e desenho de eventos, passando pela implementação em GTM, server-side e Adobe, até a evidência de QA de que o sinal que chega a cada plataforma está completo e deduplicado.", "03 — Selected work": "03 — Trabalhos selecionados", "Selected work": "Trabalhos selecionados", "Client names are anonymized by sector. The architecture is the point.": "Nomes de clientes anonimizados por setor. O ponto é a arquitetura.", "Global financial operation · Multi-domain": "Operação financeira global · Multi-domínio", "Backend-owned canonical deposit event": "Evento canônico de depósito, dono no backend", "Audited the signup-to-first-deposit journey and designed a backend-owned canonical deposit event: is_first flag, UUID deduplication, transaction_id, authenticated retry and fan-out to Meta CAPI, Google Ads, TikTok, GA4 and BigQuery. Delivered the engineering input pack and the tracking data and PII inventory.": "Auditei a jornada de cadastro até o primeiro depósito e desenhei um evento canônico de depósito com dono no backend: flag is_first, deduplicação por UUID, transaction_id, retry autenticado e fan-out para Meta CAPI, Google Ads, TikTok, GA4 e BigQuery. Entreguei o pacote de insumos para a engenharia e o inventário de dados de tracking e PII.", "Scope": "Escopo", "Signup → first deposit, multi-domain": "Cadastro → primeiro depósito, multi-domínio", "Design": "Desenho", "Canonical event · is_first · UUID dedup · transaction_id": "Evento canônico · is_first · Dedup por UUID · transaction_id", "Fan-out": "Fan-out", "International e-commerce": "E-commerce internacional", "Shopify & WooCommerce server-side": "Server-side em Shopify e WooCommerce", "Implemented and troubleshot the GTM Web + Server-Side GTM + Stape pipeline for GA4, Meta CAPI and Google Ads: checkout sandbox capture, UTM and session persistence, subscription events, competing-plugin conflicts and event taxonomy standardization, with documented handoff.": "Implementei e fiz troubleshooting do pipeline GTM Web + Server-Side GTM + Stape para GA4, Meta CAPI e Google Ads: captura em sandbox de checkout, persistência de UTM e sessão, eventos de assinatura, conflitos entre plugins concorrentes e padronização de taxonomia de eventos, com handoff documentado.", "Pipeline": "Pipeline", "Destinations": "Destinos", "Enterprise consulting · Four years": "Consultoria enterprise · Quatro anos", "Large-scale measurement programs": "Programas de mensuração em larga escala", "Tech Solutions Engineer for large-scale programs across financial services, telecom, retail, delivery and education: Adobe-to-Google migration automation with Python and the Adobe Launch API, mobile measurement architecture and proprietary SDKs, CDP implementation (Segment, Insider) and consent governance.": "Tech Solutions Engineer em programas de larga escala em serviços financeiros, telecom, varejo, delivery e educação: automação de migração Adobe para Google com Python e a API do Adobe Launch, arquitetura de mensuração mobile e SDKs proprietários, implementação de CDPs (Segment, Insider) e governança de consentimento.", "Sectors": "Setores", "Financial services · Telecom · Retail · Delivery · Education": "Serviços financeiros · Telecom · Varejo · Delivery · Educação", "Adobe → Google migration automation · Mobile SDKs · CDPs · Governance": "Automação de migração Adobe → Google · SDKs mobile · CDPs · Governança", "04 — Public artifacts": "04 — Artefatos públicos", "Public artifacts": "Artefatos públicos", "Work you can inspect, without an NDA in the way.": "Trabalho que você pode inspecionar, sem NDA no caminho.", "GTM template · JavaScript": "Template GTM · JavaScript", "JavaScript in GTM template format for UTM and click-ID persistence (gclid, gbraid, wbraid, fbclid, msclkid, ttclid, li_fat_id), created during the Stape selection process.": "JavaScript em formato de template do GTM para persistência de UTMs e click IDs (gclid, gbraid, wbraid, fbclid, msclkid, ttclid, li_fat_id), criado durante o processo seletivo da Stape.", "Inspect": "Inspecione", "Public repository — template code and click-ID handling": "Repositório público — código do template e tratamento de click IDs", "Technical case · GA4 + GTM": "Case técnico · GA4 + GTM", "GA4 + GTM implementation case": "Case de implementação GA4 + GTM", "A public implementation case in JSON and JavaScript, published on GitHub Pages.": "Um case público de implementação em JSON e JavaScript, publicado no GitHub Pages.", "Public repository — GTM JSON and JavaScript": "Repositório público — JSON do GTM e JavaScript", "View on GitHub": "Ver no GitHub", "05 — Conversion Journey Diagnostic": "05 — Diagnóstico de Jornada de Conversão", "Conversion Journey Diagnostic": "Diagnóstico de Jornada de Conversão", "When a customer pays, can you follow that purchase from your backend to GA4 and Meta? If the answer is “not exactly”, the diagnostic finds where it breaks.": "Quando o cliente paga, vocês conseguem seguir essa compra do backend até o GA4 e a Meta? Se a resposta é “não exatamente”, o diagnóstico encontra onde quebra.", "Fixed scope": "Escopo fechado", "One critical conversion journey, traced end to end": "Uma jornada crítica de conversão, rastreada de ponta a ponta", "One authorized test transaction": "Uma transação de teste autorizada", "One-page report naming the exact point where the signal is lost, duplicated or detached from its origin": "Relatório de uma página nomeando o ponto exato onde o sinal se perde, duplica ou se descola da origem", "The fix, if you want it, is scoped separately": "A correção, se você quiser, é orçada à parte", "Scope on request": "Escopo sob consulta", "One journey, one answer": "Uma jornada, uma resposta", "No open-ended audit, no tool list. Tell me the journey that matters and I will reply with the fixed scope and investment for your case.": "Nada de auditoria aberta nem lista de ferramentas. Me conte a jornada que importa e eu respondo com o escopo fechado e o investimento para o seu caso.", "Request scope by email": "Pedir escopo por e-mail", "How it works": "Como funciona", "Three steps, fixed scope, no open-ended audit.": "Três passos, escopo fechado, nada de auditoria aberta.", "Step 1": "Passo 1", "Booking": "Reserva", "We agree on the one critical journey and the access needed, and reserve the diagnostic window.": "Combinamos a jornada crítica e os acessos necessários, e reservamos a janela do diagnóstico.", "Step 2": "Passo 2", "Authorized test transaction": "Transação de teste autorizada", "One authorized test transaction is traced end to end: click, checkout, backend, server-side routing and each destination platform.": "Uma transação de teste autorizada é rastreada de ponta a ponta: clique, checkout, backend, roteamento server-side e cada plataforma de destino.", "Step 3": "Passo 3", "One-page report": "Relatório de uma página", "You receive a one-page report naming the exact point where the signal is lost, duplicated or detached from its origin — and what fixing it involves.": "Você recebe um relatório de uma página nomeando o ponto exato onde o sinal se perde, duplica ou se descola da origem — e o que a correção envolve.", "Who it is for": "Para quem é", "Good fit": "Faz sentido", "E-commerce and SaaS operations running paid media with their own checkout": "Operações de e-commerce e SaaS com mídia paga e checkout próprio", "Teams optimizing campaigns on GA4, Meta or Google Ads signals they cannot fully trust": "Times otimizando campanhas com sinais de GA4, Meta ou Google Ads nos quais não confiam totalmente", "Agencies that need a technical measurement arm for critical accounts": "Agências que precisam de um braço técnico de mensuração para contas críticas", "Not a fit": "Não faz sentido", "Installing a single pixel or tag, with no journey to trace": "Instalar um único pixel ou tag, sem jornada para rastrear", "Media buying, creative or landing-page work": "Compra de mídia, criativo ou trabalho de landing page", "Open-ended audits with no defined conversion journey": "Auditorias abertas, sem jornada de conversão definida", "Frequently asked questions": "Perguntas frequentes", "What access do you need?": "Quais acessos você precisa?", "Read access to the tag manager, analytics and ad platform accounts involved in the journey, plus authorization for one test transaction. No production changes are made during the diagnostic.": "Acesso de leitura às contas de gerenciador de tags, analytics e plataformas de mídia envolvidas na jornada, mais autorização para uma transação de teste. Nenhuma alteração em produção é feita durante o diagnóstico.", "How long does it take?": "Quanto tempo leva?", "The scope is fixed and the window is agreed at booking, based on the journey and access readiness. I do not promise a generic deadline before seeing the setup — the agreed window is part of the scope you approve.": "O escopo é fechado e a janela é combinada na reserva, com base na jornada e na prontidão dos acessos. Não prometo prazo genérico antes de ver a operação — a janela combinada faz parte do escopo que você aprova.", "What if you find no break?": "E se você não achar nenhuma quebra?", "Then the report says so, with the evidence from the traced transaction. Knowing the signal is complete and deduplicated is also an answer — it lets you scale media spend on data you can defend.": "Então o relatório diz isso, com a evidência da transação rastreada. Saber que o sinal está completo e deduplicado também é uma resposta — permite escalar o investimento em mídia com dados que você consegue defender.", "Do you also fix what you find?": "Você também corrige o que encontrar?", "Yes, as a separately scoped engagement: architecture, implementation and QA validation, quoted from the diagnostic findings so the fix is priced on evidence, not on guesses.": "Sim, como trabalho orçado à parte: arquitetura, implementação e validação de QA, precificado a partir dos achados do diagnóstico, para a correção ser orçada com evidência, não com chute.", "Let's make your conversions traceable.": "Vamos tornar suas conversões rastreáveis.", "Remote B2B engagements, national and international, from Maringá, PR, Brazil.": "Trabalhos remotos B2B, nacionais e internacionais, a partir de Maringá, PR, Brasil.", "Anderson Rodrigues — Senior MarTech & Tracking Engineer | Measurement Architecture": "Anderson Rodrigues — Senior MarTech & Tracking Engineer | Arquitetura de Mensuração", "Remote from Maringá, PR, Brazil": "Remoto de Maringá, PR, Brasil", "Dark": "Escuro", "Light": "Claro", "Name": "Nome", "Email": "E-mail", "Company": "Empresa", "Journey or challenge": "Jornada ou desafio", "Message": "Mensagem", "Submitting opens your email client with the message addressed to anderson.r.o.r.jr@gmail.com, ready to send. Nothing is sent from this page itself.": "Ao enviar, seu cliente de e-mail abre com a mensagem endereçada a anderson.r.o.r.jr@gmail.com, pronta para enviar. Nada é enviado a partir desta página.", "Send by email": "Enviar por e-mail", "Open the composed email": "Abrir o e-mail montado", "Deduplication, visualized": "Deduplicação, visualizada"};
+  var H1={en:"When a customer pays, can you follow that purchase from your backend to <span class=\"grad\">GA4 and Meta?</span>",pt:"Quando o cliente paga, voc\u00ea consegue seguir essa compra do backend at\u00e9 o <span class=\"grad\">GA4 e a Meta?</span>"};
+  var TITLE={en:"Anderson Rodrigues \u2014 Senior MarTech & Tracking Engineer",pt:"Anderson Rodrigues — Senior MarTech & Tracking Engineer | Arquitetura de Mensuração"};
+  var lang='en';
+  try{lang=localStorage.getItem('site-lang')||((navigator.language||'en').toLowerCase().indexOf('pt')===0?'pt':'en');}catch(e){}
+  var nodes=[];
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el.children.length===0){
+      var t=(el.textContent||'').trim();
+      if(PT[t])nodes.push({el:el,en:t});
+    }
+  });
+  var h1=document.querySelector('h1');
+  function setLang(l){
+    lang=l;
+    document.documentElement.setAttribute('lang',l==='pt'?'pt-BR':'en');
+    document.title=TITLE[l];
+    var md=document.getElementById('metaDesc');
+    if(md)md.setAttribute('content',l==='pt'?'Arquitetura de mensuração, tracking server-side e atribuição. GA4, GTM Web e Server-Side, Meta CAPI, Adobe Launch. Contractor B2B remoto no Brasil.':'Measurement architecture, server-side tracking and attribution. GA4, GTM Web and Server-Side, Meta CAPI, Adobe Launch. Remote B2B contractor based in Brazil.');
+    var sm=document.getElementById('scopeMail');
+    if(sm)sm.setAttribute('href','mailto:anderson.r.o.r.jr@gmail.com?subject='+encodeURIComponent(l==='pt'?'Diagnóstico de Jornada de Conversão — pedido de escopo':'Conversion Journey Diagnostic — scope request'));
+    if(h1)h1.innerHTML=H1[l];
+    nodes.forEach(function(n){n.el.textContent=(l==='pt'?PT[n.en]:n.en);});
+    document.getElementById('langENBtn').setAttribute('aria-pressed',l==='en'?'true':'false');
+    document.getElementById('langPTBtn').setAttribute('aria-pressed',l==='pt'?'true':'false');
+    document.querySelectorAll('[data-ph-en]').forEach(function(el){el.setAttribute('placeholder',l==='pt'?el.getAttribute('data-ph-pt'):el.getAttribute('data-ph-en'));});
+    try{localStorage.setItem('site-lang',l);}catch(e){}
+    label();
+  }
+  document.getElementById('langENBtn').addEventListener('click',function(){setLang('en');});
+  document.getElementById('langPTBtn').addEventListener('click',function(){setLang('pt');});
+  setLang(lang);
+
+
+  /* contact form -> mailto */
+  var form=document.getElementById('contactForm');
+  if(form){
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var pt=(lang==='pt');
+      var name=document.getElementById('fName').value.trim();
+      var email=document.getElementById('fEmail').value.trim();
+      var company=document.getElementById('fCompany').value.trim();
+      var journey=document.getElementById('fJourney').value.trim();
+      var message=document.getElementById('fMessage').value.trim();
+      var status=document.getElementById('formStatus');
+      var link=document.getElementById('formMailLink');
+      function fail(msg,field){status.textContent=msg;status.className='form-status err';if(field)field.focus();}
+      if(!name)return fail(pt?'Informe seu nome.':'Please enter your name.',document.getElementById('fName'));
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail(pt?'Informe um e-mail válido.':'Please enter a valid email.',document.getElementById('fEmail'));
+      if(!message)return fail(pt?'Conte um pouco do desafio.':'Tell me a bit about the challenge.',document.getElementById('fMessage'));
+      var subject=(pt?'Contato pelo site — ':'Website contact — ')+name+(company?' ('+company+')':'');
+      var lines=[(pt?'Nome: ':'Name: ')+name,(pt?'E-mail: ':'Email: ')+email];
+      if(company)lines.push((pt?'Empresa: ':'Company: ')+company);
+      if(journey)lines.push((pt?'Jornada/desafio: ':'Journey/challenge: ')+journey);
+      lines.push('',message);
+      var href='mailto:anderson.r.o.r.jr@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+      link.setAttribute('href',href);link.hidden=false;
+      status.className='form-status';
+      status.textContent=pt?'Abrindo seu cliente de e-mail com a mensagem pronta. Se nada abrir, use o botão ao lado.':'Opening your email client with the message ready. If nothing opens, use the button beside it.';
+      window.location.href=href;
+    });
+  }
+
+  /* scroll reveal */
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }else{
+    els.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* spotlight hover on cards */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('pointermove',function(ev){
+        var r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');
+        card.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
