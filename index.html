@@ -204,6 +204,10 @@ form.contact-form{margin-top:36px;text-align:left;display:grid;grid-template-col
 html[data-theme="dark"] .form-status.ok{color:#30d158}
 .form-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .form-actions .btn{border:none;cursor:pointer;font-family:inherit}
+.form-actions .btn[disabled]{opacity:.55;cursor:wait;transform:none}
+.form-fallback{grid-column:1/-1;border:1px solid var(--border);border-radius:16px;padding:18px;background:var(--surface2);text-align:left}
+.form-fallback p{font-size:15px;color:var(--muted);margin:0 0 14px}
+.form-fallback .form-actions{margin:0}
 #sentMsg{margin-bottom:8px;font-weight:600}
 html[data-theme="dark"] .form-status.err{color:#ff6961}
 @media(max-width:700px){form.contact-form{grid-template-columns:1fr}.node .chip{display:none}}
@@ -429,8 +433,16 @@ html[data-theme="dark"] .form-status.err{color:#ff6961}
         <div><label for="fCompany">Company</label><input id="fCompany" name="company" type="text" autocomplete="organization" data-ph-en="Company / store / agency" data-ph-pt="Empresa / loja / agência" placeholder="Company / store / agency"></div>
         <div><label for="fJourney">Journey or challenge</label><input id="fJourney" name="journey" type="text" data-ph-en="E.g. Shopify checkout → GA4 and Meta" data-ph-pt="Ex.: checkout Shopify → GA4 e Meta" placeholder="E.g. Shopify checkout → GA4 and Meta"></div>
         <div class="full"><label for="fMessage">Message</label><textarea id="fMessage" name="message" required data-ph-en="What signal do you not trust today, and where does it break?" data-ph-pt="Qual sinal você não confia hoje, e onde ele quebra?" placeholder="What signal do you not trust today, and where does it break?"></textarea></div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <div class="form-fallback" id="formFallback" hidden>
+          <p id="formFallbackText">Direct sending did not complete. You can reach me right now on LinkedIn or by email:</p>
+          <div class="form-actions">
+            <a class="btn ghost" target="_blank" rel="noopener" href="https://www.linkedin.com/in/andersonarorjdev">LinkedIn</a>
+            <a class="btn ghost" href="mailto:anderson.r.o.r.jr@gmail.com">anderson.r.o.r.jr@gmail.com</a>
+          </div>
+        </div>
         <div class="full form-actions">
-          <button class="btn" type="submit">Send message</button>
+          <button class="btn" type="submit" id="formSubmit">Send message</button>
           <a class="btn ghost" target="_blank" rel="noopener" href="https://www.linkedin.com/in/andersonarorjdev">LinkedIn</a>
         </div>
       </form>
@@ -463,6 +475,20 @@ html[data-theme="dark"] .form-status.err{color:#ff6961}
   var PT={"Work": "Trabalhos", "Artifacts": "Artefatos", "Diagnostic": "Diagnóstico", "Contact": "Contato", "Senior MarTech & Tracking Engineer · Measurement Architecture": "Senior MarTech & Tracking Engineer · Arquitetura de Mensuração", "I'm Anderson Rodrigues, a Senior MarTech & Tracking Engineer based in Brazil, working remotely with national and international teams as a B2B contractor. I design, implement and troubleshoot measurement architecture across web, server-side and mobile, so conversion signals stay complete, deduplicated and governed.": "Sou Anderson Rodrigues, Senior MarTech & Tracking Engineer no Brasil, atuando remotamente com times nacionais e internacionais como contractor B2B. Desenho, implemento e faço troubleshooting de arquitetura de mensuração em web, server-side e mobile, para o sinal de conversão chegar completo, deduplicado e governado.", "Request the diagnostic scope": "Pedir o escopo do diagnóstico", "See selected work": "Ver trabalhos selecionados", "Remote, Brazil · B2B contractor · English: professional working proficiency": "Remoto, Brasil · Contractor B2B · Inglês: proficiência profissional", "One conversion, traced end to end": "Uma conversão, rastreada de ponta a ponta", "Click": "Clique", "UTMs & click IDs": "UTMs e click IDs", "Checkout": "Checkout", "Web & app events": "Eventos web e app", "Backend": "Backend", "Canonical event": "Evento canônico", "Server-side": "Server-side", "sGTM · deduplication": "sGTM · deduplicação", "GA4 & Meta": "GA4 e Meta", "Complete signal": "Sinal completo", "Web & server-side": "Web e server-side", "Mobile & CDP": "Mobile e CDP", "Practice": "Prática", "Attribution · Deduplication · Consent & PII governance · QA": "Atribuição · Deduplicação · Governança de consentimento e PII · QA", "01 — What I do": "01 — O que eu faço", "What I do": "O que eu faço", "Measurement that survives the journey: from the click, through checkout and backend, to the platforms that optimize your media.": "Mensuração que sobrevive à jornada: do clique, passando por checkout e backend, até as plataformas que otimizam sua mídia.", "Architecture": "Arquitetura", "Measurement architecture": "Arquitetura de mensuração", "Tracking plans, event and dataLayer design, and the translation of business questions into collection specifications engineering can implement.": "Planos de tracking, desenho de eventos e dataLayer, e a tradução de perguntas de negócio em especificações de coleta que a engenharia consegue implementar.", "Server-side tracking": "Tracking server-side", "GTM Web and Server-Side with Stape, GA4, Meta CAPI, Google Ads and TikTok server-side conversions, with client/server deduplication.": "GTM Web e Server-Side com Stape, GA4, Meta CAPI, conversões server-side de Google Ads e TikTok, com deduplicação client/server.", "Attribution": "Atribuição", "Attribution continuity": "Continuidade de atribuição", "UTM and click-ID persistence (gclid, fbclid, ttclid, msclkid) and identity stitching across domains, apps and backend lifecycle states.": "Persistência de UTMs e click IDs (gclid, fbclid, ttclid, msclkid) e costura de identidade entre domínios, apps e estados de ciclo de vida no backend.", "Adobe measurement": "Mensuração Adobe", "Adobe Analytics, Adobe Launch / Web SDK implementation, troubleshooting and QA across web and mobile.": "Adobe Analytics, implementação de Adobe Launch / Web SDK, troubleshooting e QA em web e mobile.", "Mobile": "Mobile", "Mobile measurement": "Mensuração mobile", "Firebase Analytics and MMPs (AppsFlyer, Adjust, Singular), unified taxonomy between app and web, SDK instrumentation.": "Firebase Analytics e MMPs (AppsFlyer, Adjust, Singular), taxonomia unificada entre app e web, instrumentação de SDKs.", "Governance": "Governança", "Governance and QA": "Governança e QA", "Consent and PII governance with OneTrust, payload validation, regression checks and technical handoff documentation. Every implementation ships with the evidence to trust it.": "Governança de consentimento e PII com OneTrust, validação de payloads, checagens de regressão e documentação de handoff técnico. Toda implementação é entregue com a evidência para confiar nela.", "02 — Signal loss symptoms": "02 — Sintomas de perda de sinal", "Recognize any of these?": "Reconhece algum destes?", "These are the symptoms I diagnose. Recognizing one is not a verdict on your setup — it is where the investigation starts.": "Estes são os sintomas que eu diagnostico. Reconhecer um deles não é um veredito sobre a sua operação — é onde a investigação começa.", "Checklist": "Checklist", "GA4 and the ad platforms disagree on how many conversions happened": "GA4 e as plataformas de mídia divergem sobre quantas conversões aconteceram", "Pixel and Conversions API events arrive duplicated, or one of them never arrives": "Eventos de Pixel e API de Conversões chegam duplicados, ou um deles nunca chega", "UTMs and click IDs disappear between the landing page, another domain and checkout": "UTMs e click IDs somem entre a landing page, outro domínio e o checkout", "Purchase events without a transaction_id, so deduplication has nothing to hold on to": "Eventos de compra sem transaction_id, sem base para a deduplicação se apoiar", "Consent choices silently switching measurement off, with no visibility into the impact": "Escolhas de consentimento desligando a mensuração em silêncio, sem visibilidade do impacto", "Backend confirms the payment, but the conversion never reaches GA4 or Meta": "O backend confirma o pagamento, mas a conversão nunca chega ao GA4 ou à Meta", "What you get": "O que você recebe", "Architecture, implementation, validation": "Arquitetura, implementação, validação", "From the tracking plan and event design, through GTM, server-side and Adobe implementation, to QA evidence that the signal arriving at each platform is complete and deduplicated.": "Do plano de tracking e desenho de eventos, passando pela implementação em GTM, server-side e Adobe, até a evidência de QA de que o sinal que chega a cada plataforma está completo e deduplicado.", "03 — Selected work": "03 — Trabalhos selecionados", "Selected work": "Trabalhos selecionados", "Client names are anonymized by sector. The architecture is the point.": "Nomes de clientes anonimizados por setor. O ponto é a arquitetura.", "Global financial operation · Multi-domain": "Operação financeira global · Multi-domínio", "Backend-owned canonical deposit event": "Evento canônico de depósito, dono no backend", "Audited the signup-to-first-deposit journey and designed a backend-owned canonical deposit event: is_first flag, UUID deduplication, transaction_id, authenticated retry and fan-out to Meta CAPI, Google Ads, TikTok, GA4 and BigQuery. Delivered the engineering input pack and the tracking data and PII inventory.": "Auditei a jornada de cadastro até o primeiro depósito e desenhei um evento canônico de depósito com dono no backend: flag is_first, deduplicação por UUID, transaction_id, retry autenticado e fan-out para Meta CAPI, Google Ads, TikTok, GA4 e BigQuery. Entreguei o pacote de insumos para a engenharia e o inventário de dados de tracking e PII.", "Scope": "Escopo", "Signup → first deposit, multi-domain": "Cadastro → primeiro depósito, multi-domínio", "Design": "Desenho", "Canonical event · is_first · UUID dedup · transaction_id": "Evento canônico · is_first · Dedup por UUID · transaction_id", "Fan-out": "Fan-out", "International e-commerce": "E-commerce internacional", "Shopify & WooCommerce server-side": "Server-side em Shopify e WooCommerce", "Implemented and troubleshot the GTM Web + Server-Side GTM + Stape pipeline for GA4, Meta CAPI and Google Ads: checkout sandbox capture, UTM and session persistence, subscription events, competing-plugin conflicts and event taxonomy standardization, with documented handoff.": "Implementei e fiz troubleshooting do pipeline GTM Web + Server-Side GTM + Stape para GA4, Meta CAPI e Google Ads: captura em sandbox de checkout, persistência de UTM e sessão, eventos de assinatura, conflitos entre plugins concorrentes e padronização de taxonomia de eventos, com handoff documentado.", "Pipeline": "Pipeline", "Destinations": "Destinos", "Enterprise consulting · Four years": "Consultoria enterprise · Quatro anos", "Large-scale measurement programs": "Programas de mensuração em larga escala", "Tech Solutions Engineer for large-scale programs across financial services, telecom, retail, delivery and education: Adobe-to-Google migration automation with Python and the Adobe Launch API, mobile measurement architecture and proprietary SDKs, CDP implementation (Segment, Insider) and consent governance.": "Tech Solutions Engineer em programas de larga escala em serviços financeiros, telecom, varejo, delivery e educação: automação de migração Adobe para Google com Python e a API do Adobe Launch, arquitetura de mensuração mobile e SDKs proprietários, implementação de CDPs (Segment, Insider) e governança de consentimento.", "Sectors": "Setores", "Financial services · Telecom · Retail · Delivery · Education": "Serviços financeiros · Telecom · Varejo · Delivery · Educação", "Adobe → Google migration automation · Mobile SDKs · CDPs · Governance": "Automação de migração Adobe → Google · SDKs mobile · CDPs · Governança", "04 — Public artifacts": "04 — Artefatos públicos", "Public artifacts": "Artefatos públicos", "Work you can inspect, without an NDA in the way.": "Trabalho que você pode inspecionar, sem NDA no caminho.", "GTM template · JavaScript": "Template GTM · JavaScript", "JavaScript in GTM template format for UTM and click-ID persistence (gclid, gbraid, wbraid, fbclid, msclkid, ttclid, li_fat_id), created during the Stape selection process.": "JavaScript em formato de template do GTM para persistência de UTMs e click IDs (gclid, gbraid, wbraid, fbclid, msclkid, ttclid, li_fat_id), criado durante o processo seletivo da Stape.", "Inspect": "Inspecione", "Public repository — template code and click-ID handling": "Repositório público — código do template e tratamento de click IDs", "Technical case · GA4 + GTM": "Case técnico · GA4 + GTM", "GA4 + GTM implementation case": "Case de implementação GA4 + GTM", "A public implementation case in JSON and JavaScript, published on GitHub Pages.": "Um case público de implementação em JSON e JavaScript, publicado no GitHub Pages.", "Public repository — GTM JSON and JavaScript": "Repositório público — JSON do GTM e JavaScript", "View on GitHub": "Ver no GitHub", "05 — Conversion Journey Diagnostic": "05 — Diagnóstico de Jornada de Conversão", "Conversion Journey Diagnostic": "Diagnóstico de Jornada de Conversão", "When a customer pays, can you follow that purchase from your backend to GA4 and Meta? If the answer is “not exactly”, the diagnostic finds where it breaks.": "Quando o cliente paga, vocês conseguem seguir essa compra do backend até o GA4 e a Meta? Se a resposta é “não exatamente”, o diagnóstico encontra onde quebra.", "Fixed scope": "Escopo fechado", "One critical conversion journey, traced end to end": "Uma jornada crítica de conversão, rastreada de ponta a ponta", "One authorized test transaction": "Uma transação de teste autorizada", "One-page report naming the exact point where the signal is lost, duplicated or detached from its origin": "Relatório de uma página nomeando o ponto exato onde o sinal se perde, duplica ou se descola da origem", "The fix, if you want it, is scoped separately": "A correção, se você quiser, é orçada à parte", "Scope on request": "Escopo sob consulta", "One journey, one answer": "Uma jornada, uma resposta", "No open-ended audit, no tool list. Tell me the journey that matters and I will reply with the fixed scope and investment for your case.": "Nada de auditoria aberta nem lista de ferramentas. Me conte a jornada que importa e eu respondo com o escopo fechado e o investimento para o seu caso.", "Request scope by email": "Pedir escopo por e-mail", "How it works": "Como funciona", "Three steps, fixed scope, no open-ended audit.": "Três passos, escopo fechado, nada de auditoria aberta.", "Step 1": "Passo 1", "Booking": "Reserva", "We agree on the one critical journey and the access needed, and reserve the diagnostic window.": "Combinamos a jornada crítica e os acessos necessários, e reservamos a janela do diagnóstico.", "Step 2": "Passo 2", "Authorized test transaction": "Transação de teste autorizada", "One authorized test transaction is traced end to end: click, checkout, backend, server-side routing and each destination platform.": "Uma transação de teste autorizada é rastreada de ponta a ponta: clique, checkout, backend, roteamento server-side e cada plataforma de destino.", "Step 3": "Passo 3", "One-page report": "Relatório de uma página", "You receive a one-page report naming the exact point where the signal is lost, duplicated or detached from its origin — and what fixing it involves.": "Você recebe um relatório de uma página nomeando o ponto exato onde o sinal se perde, duplica ou se descola da origem — e o que a correção envolve.", "Who it is for": "Para quem é", "Good fit": "Faz sentido", "E-commerce and SaaS operations running paid media with their own checkout": "Operações de e-commerce e SaaS com mídia paga e checkout próprio", "Teams optimizing campaigns on GA4, Meta or Google Ads signals they cannot fully trust": "Times otimizando campanhas com sinais de GA4, Meta ou Google Ads nos quais não confiam totalmente", "Agencies that need a technical measurement arm for critical accounts": "Agências que precisam de um braço técnico de mensuração para contas críticas", "Not a fit": "Não faz sentido", "Installing a single pixel or tag, with no journey to trace": "Instalar um único pixel ou tag, sem jornada para rastrear", "Media buying, creative or landing-page work": "Compra de mídia, criativo ou trabalho de landing page", "Open-ended audits with no defined conversion journey": "Auditorias abertas, sem jornada de conversão definida", "Frequently asked questions": "Perguntas frequentes", "What access do you need?": "Quais acessos você precisa?", "Read access to the tag manager, analytics and ad platform accounts involved in the journey, plus authorization for one test transaction. No production changes are made during the diagnostic.": "Acesso de leitura às contas de gerenciador de tags, analytics e plataformas de mídia envolvidas na jornada, mais autorização para uma transação de teste. Nenhuma alteração em produção é feita durante o diagnóstico.", "How long does it take?": "Quanto tempo leva?", "The scope is fixed and the window is agreed at booking, based on the journey and access readiness. I do not promise a generic deadline before seeing the setup — the agreed window is part of the scope you approve.": "O escopo é fechado e a janela é combinada na reserva, com base na jornada e na prontidão dos acessos. Não prometo prazo genérico antes de ver a operação — a janela combinada faz parte do escopo que você aprova.", "What if you find no break?": "E se você não achar nenhuma quebra?", "Then the report says so, with the evidence from the traced transaction. Knowing the signal is complete and deduplicated is also an answer — it lets you scale media spend on data you can defend.": "Então o relatório diz isso, com a evidência da transação rastreada. Saber que o sinal está completo e deduplicado também é uma resposta — permite escalar o investimento em mídia com dados que você consegue defender.", "Do you also fix what you find?": "Você também corrige o que encontrar?", "Yes, as a separately scoped engagement: architecture, implementation and QA validation, quoted from the diagnostic findings so the fix is priced on evidence, not on guesses.": "Sim, como trabalho orçado à parte: arquitetura, implementação e validação de QA, precificado a partir dos achados do diagnóstico, para a correção ser orçada com evidência, não com chute.", "Let's make your conversions traceable.": "Vamos tornar suas conversões rastreáveis.", "Remote B2B engagements, national and international, from Maringá, PR, Brazil.": "Trabalhos remotos B2B, nacionais e internacionais, a partir de Maringá, PR, Brasil.", "Anderson Rodrigues — Senior MarTech & Tracking Engineer | Measurement Architecture": "Anderson Rodrigues — Senior MarTech & Tracking Engineer | Arquitetura de Mensuração", "Remote from Maringá, PR, Brazil": "Remoto de Maringá, PR, Brasil", "Dark": "Escuro", "Light": "Claro", "Name": "Nome", "Email": "E-mail", "Company": "Empresa", "Journey or challenge": "Jornada ou desafio", "Message": "Mensagem", "Send message": "Enviar mensagem", "Message sent. Thank you — I will reply to the email you provided.": "Mensagem enviada. Obrigado — respondo no e-mail que você informou.", "Deduplication, visualized": "Deduplicação, visualizada"};
   var H1={en:"When a customer pays, can you follow that purchase from your backend to <span class=\"grad\">GA4 and Meta?</span>",pt:"Quando o cliente paga, voc\u00ea consegue seguir essa compra do backend at\u00e9 o <span class=\"grad\">GA4 e a Meta?</span>"};
   var TITLE={en:"Anderson Rodrigues \u2014 Senior MarTech & Tracking Engineer",pt:"Anderson Rodrigues — Senior MarTech & Tracking Engineer | Arquitetura de Mensuração"};
+  var FORM_TXT={
+    en:{send:'Send message',sending:'Sending\u2026',ok:'Message sent. Thank you \u2014 I will reply to the email you provided.',err:'Direct sending failed. Please use LinkedIn or email below \u2014 your text is still in the form.',timeout:'Sending is taking too long, so I stopped waiting. Please use LinkedIn or email below \u2014 your text is still in the form.',fallback:'Direct sending did not complete. You can reach me right now on LinkedIn or by email:'},
+    pt:{send:'Enviar mensagem',sending:'Enviando\u2026',ok:'Mensagem enviada. Obrigado \u2014 respondo no e-mail que voc\u00ea informou.',err:'O envio direto falhou. Use o LinkedIn ou o e-mail abaixo \u2014 seu texto continua no formul\u00e1rio.',timeout:'O envio demorou demais e parei de esperar. Use o LinkedIn ou o e-mail abaixo \u2014 seu texto continua no formul\u00e1rio.',fallback:'O envio direto n\u00e3o foi conclu\u00eddo. Voc\u00ea pode falar comigo agora pelo LinkedIn ou por e-mail:'}
+  };
+  var formState='idle';
+  function updateFormTexts(l){
+    var t=FORM_TXT[l]||FORM_TXT.en;
+    var st=document.getElementById('formStatus');
+    var btn=document.getElementById('formSubmit');
+    var fb=document.getElementById('formFallbackText');
+    if(fb)fb.textContent=t.fallback;
+    if(btn)btn.textContent=(formState==='sending'?t.sending:t.send);
+    if(st&&formState!=='idle')st.textContent=t[formState]||'';
+  }
   var lang='en';
   try{lang=localStorage.getItem('site-lang')||((navigator.language||'en').toLowerCase().indexOf('pt')===0?'pt':'en');}catch(e){}
   var nodes=[];
@@ -487,6 +513,7 @@ html[data-theme="dark"] .form-status.err{color:#ff6961}
     document.getElementById('langPTBtn').setAttribute('aria-pressed',l==='pt'?'true':'false');
     document.querySelectorAll('[data-ph-en]').forEach(function(el){el.setAttribute('placeholder',l==='pt'?el.getAttribute('data-ph-pt'):el.getAttribute('data-ph-en'));});
     try{localStorage.setItem('site-lang',l);}catch(e){}
+    updateFormTexts(l);
     label();
   }
   document.getElementById('langENBtn').addEventListener('click',function(){setLang('en');});
@@ -494,11 +521,67 @@ html[data-theme="dark"] .form-status.err{color:#ff6961}
   setLang(lang);
 
 
-  /* contact form: classic POST to FormSubmit; success message on return with ?sent=1 */
+  /* contact form: AJAX to FormSubmit with a hard 12s timeout; never infinite loading */
   if(/[?&]sent=1(&|$)/.test(window.location.search)){
     var sentMsg=document.getElementById('sentMsg');
     if(sentMsg)sentMsg.hidden=false;
   }
+  (function(){
+    var form=document.getElementById('contactForm');
+    if(!form)return;
+    var status=document.getElementById('formStatus');
+    var submitBtn=document.getElementById('formSubmit');
+    var fallback=document.getElementById('formFallback');
+    function setState(state){
+      formState=state;
+      status.className='form-status'+(state==='ok'?' ok':(state==='err'||state==='timeout')?' err':'');
+      fallback.hidden=!(state==='err'||state==='timeout');
+      submitBtn.disabled=(state==='sending');
+      updateFormTexts(lang);
+    }
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(formState==='sending')return;
+      if(!form.checkValidity()){form.reportValidity();return;}
+      setState('sending');
+      var data={
+        name:document.getElementById('fName').value.trim(),
+        email:document.getElementById('fEmail').value.trim(),
+        company:document.getElementById('fCompany').value.trim(),
+        journey:document.getElementById('fJourney').value.trim(),
+        message:document.getElementById('fMessage').value.trim(),
+        _subject:'Website contact \u2014 Anderson Rodrigues',
+        _template:'table',
+        _captcha:'false'
+      };
+      var controller=('AbortController' in window)?new AbortController():null;
+      var timedOut=false;
+      var timer=setTimeout(function(){timedOut=true;if(controller)controller.abort();},12000);
+      var request=fetch('https://formsubmit.co/ajax/anderson.r.o.r.jr@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(data),
+        signal:controller?controller.signal:undefined
+      });
+      var guard=new Promise(function(_,reject){
+        setTimeout(function(){reject(new Error('timeout'));},12500);
+      });
+      Promise.race([request,guard]).then(function(res){
+        return res.json().catch(function(){return {};}).then(function(json){
+          var ok=res.ok&&(json.success===true||json.success==='true');
+          if(!ok)throw new Error('send-failed');
+          form.reset();
+          setState('ok');
+        });
+      }).catch(function(err){
+        setState((timedOut||(err&&err.message==='timeout'))?'timeout':'err');
+      }).then(function(){
+        clearTimeout(timer);
+        submitBtn.disabled=false;
+        updateFormTexts(lang);
+      });
+    });
+  })();
 
   /* scroll reveal */
   var els=document.querySelectorAll('.reveal');
