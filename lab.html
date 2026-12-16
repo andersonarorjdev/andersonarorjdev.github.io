@@ -793,8 +793,8 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
         <div class="form-result" id="formResult" role="status" aria-live="polite" hidden>
           <span class="fr-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
           <div>
-            <h3 id="formResultTitle">Your email app should be open</h3>
-            <p id="formResultText">Your message is pre-filled there. Press send in your email app to deliver it. If nothing opened, copy the message or reach me on LinkedIn.</p>
+            <h3 id="formResultTitle">Message sent</h3>
+            <p id="formResultText">Thank you. I will reply to the email you provided.</p>
             <div class="form-actions">
               <button class="btn ghost" type="button" id="formCopy">Copy message</button>
               <a class="btn ghost" target="_blank" rel="noopener" href="https://www.linkedin.com/in/andersonarorjdev">LinkedIn</a>
@@ -803,7 +803,8 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
           </div>
         </div>
         <div class="full form-actions">
-          <button class="btn" type="submit" id="formSubmit">Open email to send</button>
+          <input type="checkbox" name="botcheck" id="fBotcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <button class="btn" type="submit" id="formSubmit">Send message</button>
           <a class="btn ghost" target="_blank" rel="noopener" href="https://www.linkedin.com/in/andersonarorjdev">LinkedIn</a>
         </div>
       </form>
@@ -1157,13 +1158,6 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
       });
     }, { threshold: .25 }).observe(diag);
   }
-  var form = document.getElementById("contactForm");
-  if (form) form.addEventListener("submit", function(){
-    /* sem PII: nenhum campo do formulário entra no evento */
-    track("form_submit", { form_id: "contactForm",
-      has_company: !!document.getElementById("fCompany").value.trim(),
-      has_journey: !!document.getElementById("fJourney").value.trim() });
-  });
 
   /* API pública mínima para QA no console */
   window.TrackingLab = { track: track, log: log, consentState: consentState,
@@ -1193,19 +1187,19 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
   var H1={en:"When a customer pays, can you follow that purchase from your backend to <span class=\"grad\">GA4 and Meta?</span>",pt:"Quando o cliente paga, voc\u00ea consegue seguir essa compra do backend at\u00e9 o <span class=\"grad\">GA4 e a Meta?</span>"};
   var TITLE={en:"Anderson Rodrigues, Senior MarTech & Tracking Engineer",pt:"Anderson Rodrigues, Senior MarTech & Tracking Engineer | Arquitetura de Mensuração"};
   var FORM_TXT={
-    en:{send:'Open email to send',title:'Your email app should be open',text:'Your message is pre-filled there. Press send in your email app to deliver it. If nothing opened, copy the message or reach me on LinkedIn.',copy:'Copy message',copied:'Copied'},
-    pt:{send:'Abrir e-mail para enviar',title:'Seu aplicativo de e-mail deve estar aberto',text:'Sua mensagem está pré-preenchida lá. Aperte enviar no seu aplicativo de e-mail para entregar. Se nada abriu, copie a mensagem ou fale comigo no LinkedIn.',copy:'Copiar mensagem',copied:'Copiado'}
+    en:{send:'Send message',sending:'Sending...',okTitle:'Message sent',okText:'Thank you. I will reply to the email you provided.',errTitle:'The message did not go through',errText:'Something failed on the way. Your text is still in the form. Copy the message or reach me on LinkedIn or by email.',copy:'Copy message',copied:'Copied'},
+    pt:{send:'Enviar mensagem',sending:'Enviando...',okTitle:'Mensagem enviada',okText:'Obrigado. Respondo no e-mail que você informou.',errTitle:'A mensagem não foi enviada',errText:'Algo falhou no caminho. Seu texto continua no formulário. Copie a mensagem ou fale comigo no LinkedIn ou por e-mail.',copy:'Copiar mensagem',copied:'Copiado'}
   };
   var formState='idle';
   function updateFormTexts(l){
     var t=FORM_TXT[l]||FORM_TXT.en;
     var btn=document.getElementById('formSubmit');
-    if(btn)btn.textContent=t.send;
+    if(btn)btn.textContent=(formState==='sending'?t.sending:t.send);
     var title=document.getElementById('formResultTitle');
     var text=document.getElementById('formResultText');
     var copy=document.getElementById('formCopy');
-    if(title)title.textContent=t.title;
-    if(text)text.textContent=t.text;
+    if(title)title.textContent=(formState==='error'?t.errTitle:t.okTitle);
+    if(text)text.textContent=(formState==='error'?t.errText:t.okText);
     if(copy&&formState!=='copied')copy.textContent=t.copy;
     if(copy&&formState==='copied')copy.textContent=t.copied;
   }
@@ -1241,8 +1235,7 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
   setLang(lang);
 
 
-/* contact form: no backend. Builds a pre-filled email and opens the visitor mail app.
-     Honest by design: nothing is sent until the visitor presses send there. */
+/* contact form: direct send via Web3Forms. Success card only after confirmed response. */
   (function(){
     var form=document.getElementById('contactForm');
     if(!form)return;
@@ -1264,13 +1257,46 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
     }
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
+      if(formState==='sending')return;
       if(!form.checkValidity()){form.reportValidity();return;}
       var msg=buildMessage();
       lastMessage=msg.subject+'\n\n'+msg.body;
-      formState='opened';
-      if(result)result.hidden=false;
+      var btn=document.getElementById('formSubmit');
+      var bot=document.getElementById('fBotcheck');
+      formState='sending';
+      if(btn)btn.disabled=true;
       updateFormTexts(lang);
-      window.location.href='mailto:anderson.r.o.r.jr@gmail.com?subject='+encodeURIComponent(msg.subject)+'&body='+encodeURIComponent(msg.body);
+      fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          access_key:'10da8482-9370-4f02-957b-7d2c0b1ed526',
+          name:val('fName'),email:val('fEmail'),
+          company:val('fCompany'),journey:val('fJourney'),
+          message:val('fMessage'),
+          subject:msg.subject,from_name:'Anderson Rodrigues website',
+          botcheck:!!(bot&&bot.checked)
+        })
+      }).then(function(r){return r.json();}).then(function(data){
+        if(!data||data.success!==true)throw new Error('web3forms');
+        formState='sent';
+        if(result)result.hidden=false;
+        updateFormTexts(lang);
+        /* sem PII: nenhum campo do formulário entra no evento */
+        if(window.TrackingLab&&window.TrackingLab.track){
+          window.TrackingLab.track('form_submit',{form_id:'contactForm',
+            has_company:!!val('fCompany'),has_journey:!!val('fJourney')});
+        }
+        form.reset();
+      }).catch(function(){
+        formState='error';
+        if(result)result.hidden=false;
+        updateFormTexts(lang);
+      }).then(function(){
+        if(btn)btn.disabled=false;
+        if(formState==='sending')formState='idle';
+        updateFormTexts(lang);
+      });
     });
     if(copyBtn)copyBtn.addEventListener('click',function(){
       if(!lastMessage){var msg=buildMessage();lastMessage=msg.subject+'\n\n'+msg.body;}
