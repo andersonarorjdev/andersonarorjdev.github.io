@@ -491,6 +491,17 @@ img,svg,video,canvas{max-width:100%}
   main{padding-left:16px;padding-right:16px}
   .hero{padding-top:44px}
 }
+
+.bf-panel{margin-top:22px;border:1px solid var(--border);border-radius:20px;background:var(--surface2);padding:clamp(18px,3vw,28px)}
+.bf-panel h3{font-size:20px;letter-spacing:-.01em}
+.bf-panel p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:88ch}
+.bf-scenarios{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bf-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:980px;padding:8px 14px;font-size:13.5px;cursor:pointer}
+.bf-btn[aria-pressed="true"]{background:var(--accent-fill);color:#fff;border-color:transparent}
+.bf-run{margin-top:14px}
+.bf-result{margin-top:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:16px 18px}
+.bf-result b{display:block;font-size:15.5px}
+.bf-result .evidence{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;word-break:break-word;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -752,6 +763,7 @@ img,svg,video,canvas{max-width:100%}
         <p class="store-note" id="storeNote">Nothing here is for sale and no personal or payment data is collected, checkout is simulated in your browser. Every step fires through the same consent-gated mechanism as the rest of this page.</p>
         <div id="storeView" class="store-view" aria-live="polite"></div>
         <div class="dedup-panel" id="dedupPanel"></div>
+        <div class="bf-panel" id="breakFixPanel"></div>
       </article>
     </div>
   </section>
@@ -2842,6 +2854,81 @@ img,svg,video,canvas{max-width:100%}
     },{passive:true});
     toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
   }
+})();
+</script>
+
+<script>
+/* Break and Fix Mode: cenários simulados e rotulados, auditoria local detecta e explica a correção. */
+(function(){
+  "use strict";
+  var SCENARIOS=["healthy","duplicate_purchase","attribution_loss","consent_violation","missing_transaction_id","browser_blocked","backend_retry","schema_regression","payment_redirect_failure"];
+  function simulate(id){
+    var base={event:"purchase",event_id:"evt-demo-1",transaction_id:"DEMO-ORDER-1",currency:"BRL",value:249.9,shipping:19.9,
+      items:[{item_id:"DEMO-SHOE-001",price:249.9,quantity:1}],attribution:{gclid:"present",utm_source:"google"},consent:{analytics:"granted"},legs:["browser","server_simulated"]};
+    var ev=JSON.parse(JSON.stringify(base)); var finding=null;
+    function fail(code,evidence,fixEn,fixPt){return{scenario:id,status:"fail",code:code,evidence:evidence,fix:{en:fixEn,pt:fixPt},event:ev};}
+    if(id==="healthy") return{scenario:id,status:"pass",code:"healthy",evidence:{value:ev.value,transaction_id:ev.transaction_id,legs:ev.legs},
+      fix:{en:"No fix needed. One canonical record, value excludes shipping, attribution preserved.",pt:"Sem correção. Um registro canônico, value sem frete, atribuição preservada."},event:ev};
+    if(id==="duplicate_purchase"){ev.duplicate_fires=2;return fail("duplicate_purchase",{fires:2,event_id:ev.event_id,transaction_id:ev.transaction_id},
+      "Deduplicate on event_id plus transaction_id in a canonical registry and reject the second fire visibly.",
+      "Deduplique por event_id mais transaction_id num registro canônico e rejeite o segundo disparo de forma visível.");}
+    if(id==="attribution_loss"){ev.attribution={gclid:null,utm_source:null};return fail("attribution_loss",{gclid:null,utm_source:null,checkout_domain:"changed"},
+      "Persist click IDs and UTMs at landing and carry them across domains and checkout, never letting a later UTM overwrite click evidence.",
+      "Persista click IDs e UTMs na landing e carregue entre domínios e checkout, sem deixar UTM posterior sobrescrever a evidência do clique.");}
+    if(id==="consent_violation"){ev.consent={analytics:"denied"};ev.simulated_only=true;return fail("consent_violation",{analytics_storage:"denied",event_sent_in_simulation:true,real_visitor_consent_untouched:true},
+      "Hold events on device until analytics consent is granted, with Consent Mode defaults denied before any tag. This scenario is simulated only and never sends against your real choice.",
+      "Retenha eventos no aparelho até o consentimento de analytics, com padrões negados antes de qualquer tag. Este cenário é só simulado e nunca envia contra a sua escolha real.");}
+    if(id==="missing_transaction_id"){ev.transaction_id=null;return fail("missing_transaction_id",{transaction_id:null,value:ev.value},
+      "Require a unique transaction_id from the backend order and block or quarantine purchase events without it.",
+      "Exija transaction_id único do pedido no backend e bloqueie ou coloque em quarentena compras sem ele.");}
+    if(id==="browser_blocked"){ev.legs=["server_simulated"];ev.browser_leg="blocked";return fail("browser_blocked",{browser_leg:"blocked",server_leg:"simulated_received"},
+      "Add a server-side leg with the same event_id so a blocked browser does not erase the conversion.",
+      "Adicione uma perna server-side com o mesmo event_id para o navegador bloqueado não apagar a conversão.");}
+    if(id==="backend_retry"){ev.backend_retries=3;return fail("backend_retry",{retries:3,same_event_id:true,accepted_records:1},
+      "Make backend retries idempotent: same event_id and transaction_id, authenticated retry, one canonical record.",
+      "Torne os retries do backend idempotentes: mesmo event_id e transaction_id, retry autenticado, um registro canônico.");}
+    if(id==="schema_regression"){ev.value="249,90";ev.items[0].price="249,90";return fail("schema_regression",{value_type:"string",expected:"number",items_price_type:"string"},
+      "Validate payload schema in QA and in the pipeline, numbers as numbers, and fail the deploy on regression.",
+      "Valide o schema do payload no QA e no pipeline, números como números, e reprove o deploy em regressão.");}
+    if(id==="payment_redirect_failure"){ev.legs=["server_simulated"];ev.browser_leg="lost_user_closed_browser";ev.backend_confirmed=true;
+      return fail("payment_redirect_failure",{backend_confirmed:true,browser_leg:"lost, user closed the browser",canonical_server_event:"simulated_registered"},
+      "Let the backend own the canonical purchase event on payment confirmation, independent of the browser returning. The server leg here is simulated and labeled.",
+      "Deixe o backend dono do evento canônico de compra na confirmação do pagamento, independente do retorno do navegador. A perna server aqui é simulada e rotulada.");}
+    return null;
+  }
+  var core={SCENARIOS:SCENARIOS,simulate:simulate};
+  if(typeof window!=="undefined")window.BreakFixCore=core;
+  if(typeof module!=="undefined"&&module.exports)module.exports=core;
+  if(typeof document==="undefined")return;
+  var T={en:{title:"Break and Fix Mode",sub:"Pick a failure, run the simulated purchase flow, and watch the audit identify the problem with evidence and the fix. Every scenario is simulated locally and labeled, your real consent choice is never overridden.",
+    run:"Run scenario",healthy:"Healthy",duplicate_purchase:"Duplicate Purchase",attribution_loss:"Attribution Loss",consent_violation:"Consent Violation (simulated)",
+    missing_transaction_id:"Missing Transaction ID",browser_blocked:"Browser Blocked",backend_retry:"Backend Retry",schema_regression:"Schema Regression",
+    payment_redirect_failure:"Payment Redirect Failure",pass:"Audit result: pass",fail:"Audit result: problem found",fix:"Fix"},
+   pt:{title:"Break and Fix Mode",sub:"Escolha uma falha, execute o fluxo de compra simulado e veja a auditoria identificar o problema com evidência e correção. Todo cenário é simulado localmente e rotulado, sua escolha real de consentimento nunca é sobrescrita.",
+    run:"Executar cenário",healthy:"Saudável",duplicate_purchase:"Compra Duplicada",attribution_loss:"Perda de Atribuição",consent_violation:"Violação de Consentimento (simulada)",
+    missing_transaction_id:"Transaction ID Ausente",browser_blocked:"Navegador Bloqueado",backend_retry:"Retry do Backend",schema_regression:"Regressão de Schema",
+    payment_redirect_failure:"Falha de Retorno do Pagamento",pass:"Resultado da auditoria: aprovado",fail:"Resultado da auditoria: problema encontrado",fix:"Correção"}};
+  function lang(){return (document.documentElement.getAttribute("lang")||"en").indexOf("pt")===0?"pt":"en";}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var panel=document.getElementById("breakFixPanel"); if(!panel)return;
+  var selected="healthy", last=null;
+  function render(){
+    var L=T[lang()];
+    panel.innerHTML="<h3>"+esc(L.title)+"</h3><p>"+esc(L.sub)+"</p>"+
+      '<div class="bf-scenarios" role="group" aria-label="Break and Fix scenarios">'+
+      SCENARIOS.map(function(id){return '<button type="button" class="bf-btn" data-bf="'+id+'" aria-pressed="'+(id===selected)+'">'+esc(L[id])+"</button>";}).join("")+"</div>"+
+      '<button type="button" class="store-btn bf-run" id="bfRun">'+esc(L.run)+"</button>"+
+      (last?'<div class="bf-result" aria-live="polite"><b>'+esc(last.status==="pass"?L.pass:L.fail)+": "+esc(L[last.scenario])+"</b>"+
+        '<div class="evidence">'+esc(JSON.stringify(last.evidence,null,2))+"</div>"+
+        "<p><strong>"+esc(L.fix)+":</strong> "+esc(last.fix[lang()])+"</p></div>":"");
+    panel.querySelectorAll("[data-bf]").forEach(function(b){b.addEventListener("click",function(){selected=b.getAttribute("data-bf");render();});});
+    document.getElementById("bfRun").addEventListener("click",function(){
+      last=simulate(selected); render();
+      if(window.TrackingLab&&window.TrackingLab.track)window.TrackingLab.track("break_fix_run",{scenario:selected,audit_status:last.status});
+    });
+  }
+  render();
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
 </body>
