@@ -478,6 +478,19 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
 .form-result h3{font-size:17px;letter-spacing:-.01em;margin-bottom:4px}
 .form-result p{font-size:14.5px;color:var(--muted);margin:0 0 14px}
 @media(max-width:700px){.subnav{top:50px}.subnav-in{padding-left:16px;padding-right:16px}.to-top{right:16px;bottom:16px}.form-result{flex-direction:column}}
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas{max-width:100%}
+@media(max-width:700px){
+  .nav-in{padding:10px 16px;gap:10px}
+  .brand{font-size:15px;white-space:nowrap}
+  .nav-links{gap:8px;min-width:0}
+  .nav-links a.keep{display:none}
+  .lang-btn{padding:5px 9px;font-size:12px}
+  .theme-btn{width:36px;height:32px;padding:0;font-size:0;flex:none}
+  .theme-btn::after{content:"◐";font-size:16px;line-height:1}
+  main{padding-left:16px;padding-right:16px}
+  .hero{padding-top:44px}
+}
 </style>
 </head>
 <body>
@@ -928,11 +941,11 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
 
   /* ---------- i18n do lab (segue o idioma da página) ---------- */
   var T = {
-    en: { held:"held", sent:"sent", local:"local mode", mode:"mode",
+    en: { held:"held", sent:"pushed", local:"local mode", mode:"mode",
       analytics:"analytics", marketing:"marketing", granted:"granted", denied:"denied", undecided:"not chosen yet",
       whyHeld:"Held on this device: analytics consent is off, so this event was not pushed to the dataLayer and nothing left your browser.",
       whyLocal:"Pushed to the dataLayer in local mode. No GTM/GA4 ID is configured yet, so nothing left your browser.",
-      whySent:"Pushed to the dataLayer with analytics consent granted.",
+      whySent:"Pushed to the dataLayer with analytics consent granted. Destination receipt is not verified in this panel.",
       empty:"No events yet. Click a call to action, switch language or scroll to the diagnostic, each real interaction appears here.",
       events:"events", consent:"consent",
       cmpTitle:"Your consent, measured honestly",
@@ -944,11 +957,11 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
       inspTitle:"Live Event Inspector", inspSub:"Real events from your session on this page. Demo-store products are fictional and its server leg is simulated locally, labeled where it appears.",
       consentBtn:"Consent preferences", testBtn:"Fire a test event",
       labBtn:"See live measurement", privacy:"Privacy preferences" },
-    pt: { held:"retido", sent:"enviado", local:"modo local", mode:"modo",
+    pt: { held:"retido", sent:"no dataLayer", local:"modo local", mode:"modo",
       analytics:"analytics", marketing:"marketing", granted:"concedido", denied:"negado", undecided:"ainda não escolhido",
       whyHeld:"Retido neste aparelho: o consentimento de analytics está desligado, então o evento não foi para o dataLayer e nada saiu do seu navegador.",
       whyLocal:"Enviado ao dataLayer em modo local. Nenhum ID de GTM/GA4 configurado ainda, então nada saiu do seu navegador.",
-      whySent:"Enviado ao dataLayer com consentimento de analytics concedido.",
+      whySent:"Enviado ao dataLayer com consentimento de analytics concedido. O recebimento no destino não é verificado neste painel.",
       empty:"Nenhum evento ainda. Clique num CTA, troque o idioma ou role até o diagnóstico, cada interação real aparece aqui.",
       events:"eventos", consent:"consentimento",
       cmpTitle:"Seu consentimento, medido com honestidade",
@@ -1174,7 +1187,7 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
     if(t)return t;
     return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   }
-  function label(){var pt2=(typeof lang!=='undefined'&&lang==='pt');btn.textContent=current()==='dark'?(pt2?'Claro':'Light'):(pt2?'Escuro':'Dark');}
+  function label(){var pt2=(typeof lang!=='undefined'&&lang==='pt');btn.textContent=current()==='dark'?(pt2?'Claro':'Light'):(pt2?'Escuro':'Dark');btn.setAttribute('aria-label',pt2?'Alternar tema':'Toggle theme');}
   btn.addEventListener('click',function(){
     document.documentElement.setAttribute('data-theme',current()==='dark'?'light':'dark');
     label();
@@ -2036,6 +2049,25 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
 
     add("collection_mode", sig.mode === "local" ? "info" : "pass", 1, { mode: sig.mode || "unknown" });
 
+    var revenueEvents = log.filter(function(e){
+      return e.payload && Array.isArray(e.payload.items) && e.payload.items.length &&
+             typeof e.payload.value === "number";
+    });
+    var revenueMismatches = [];
+    revenueEvents.forEach(function(e){
+      var expected = e.payload.items.reduce(function(sum, item){
+        return sum + (Number(item.price) || 0) * (Number(item.quantity) || 0);
+      }, 0);
+      if (Math.abs(expected - e.payload.value) > 0.01) {
+        revenueMismatches.push({ event:e.payload.event,
+          expected:Math.round(expected*100)/100, value:e.payload.value,
+          shipping:typeof e.payload.shipping === "number" ? e.payload.shipping : null });
+      }
+    });
+    if (!revenueEvents.length) add("revenue_integrity", "info", 3, { checked:0, mismatches:[] });
+    else add("revenue_integrity", revenueMismatches.length ? "fail" : "pass", 3,
+        { checked:revenueEvents.length, mismatches:revenueMismatches });
+
     var earned = 0, possible = 0;
     findings.forEach(function(f){
       if (f.status === "info") return;
@@ -2121,6 +2153,12 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
           d:function(e){ return e.stored
             ? "Your choice is stored locally and reapplied on the next visit."
             : "No stored consent choice found on this device yet."; } },
+        revenue_integrity:{ t:"Revenue integrity, shipping excluded from value",
+          d:function(e){ return e.checked
+            ? (e.mismatches.length
+              ? e.mismatches.length + " of " + e.checked + " ecommerce event(s) have value different from the sum of price times quantity."
+              : e.checked + " ecommerce event(s) checked, value equals the sum of price times quantity, shipping excluded.")
+            : "No ecommerce event with items and value in this session yet. Use the demo store, then run the audit again."; } },
         collection_mode:{ t:"Collection mode",
           d:function(e){ return e.mode === "local"
             ? "Local mode: no GTM/GA4 ID configured in this prototype, so even granted events stay in your browser."
@@ -2165,6 +2203,12 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
           d:function(e){ return e.stored
             ? "Sua escolha está guardada localmente e é reaplicada na próxima visita."
             : "Nenhuma escolha de consentimento guardada neste aparelho ainda."; } },
+        revenue_integrity:{ t:"Integridade de receita, frete fora do value",
+          d:function(e){ return e.checked
+            ? (e.mismatches.length
+              ? e.mismatches.length + " de " + e.checked + " evento(s) de ecommerce têm value diferente da soma de preço vezes quantidade."
+              : e.checked + " evento(s) de ecommerce checado(s), value igual à soma de preço vezes quantidade, sem frete.")
+            : "Nenhum evento de ecommerce com itens e value nesta sessão ainda. Use a loja demo e rode a auditoria de novo."; } },
         collection_mode:{ t:"Modo de coleta",
           d:function(e){ return e.mode === "local"
             ? "Modo local: nenhum ID de GTM/GA4 configurado neste protótipo, então mesmo eventos concedidos ficam no seu navegador."
@@ -2292,7 +2336,8 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
   function ecommercePayload(cart, lang, extra){
     var totals = cartTotals(cart);
     var items = ga4Items(cart, lang);
-    var value = totals.total_cents/100;
+    /* GA4 value excludes shipping and taxes; shipping travels in its own field. */
+    var value = totals.subtotal_cents/100;
     var payload = { currency:CURRENCY, value:value, items:items,
       /* espelho no objeto ecommerce, padrão dataLayer/GTM */
       ecommerce:{ currency:CURRENCY, value:value, items:items } };
@@ -2365,11 +2410,15 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
       dupBtn:"Fire the same purchase again (duplicate test)",
       dupRejected:"Duplicate rejected: same event_id and transaction_id as the canonical record. No second purchase was sent; the attempt was logged as purchase_duplicate_rejected in the inspector.",
       heldNote:"Consent is off: the browser leg is held on this device and will be released to the dataLayer if you accept analytics consent.",
-      sentNote:"Analytics consent granted: the browser leg was pushed to the dataLayer (local mode until real GTM/GA4 IDs are configured).",
+      sentNoteLocal:"Analytics consent granted: the browser leg was pushed to the dataLayer in local mode, because no GTM/GA4 ID is configured.",
+      sentNoteGtm:"Analytics consent granted: the browser leg was pushed to the dataLayer for the configured GTM container. Destination receipt is verified in GTM Preview and GA4 DebugView, not in this panel.",
+      sentNoteGa4:"Analytics consent granted: the browser leg was pushed to the dataLayer for the configured GA4 property. Destination receipt is verified in GA4 DebugView, not in this panel.",
       planKicker:"08, Tracking Lab", planHead:"The tracking plan behind the demo",
       planSub:"The specification the demo store implements, written the way I hand it to engineering: trigger, required parameters, deduplication key, consent rule, intended destinations and the QA check that proves each event.",
       planCols:["Event","Trigger","Required parameters","Dedup key","Consent","Destinations (plan)","QA check"],
-      planNote:"Honest scope: destinations are design intent, not live integrations on this site, no GTM/GA4 ID is configured in this prototype yet, and the server leg is simulated locally until sGTM/Stape runs on my own domain. Consent Mode v2 on this page is my own site implementation, built to demonstrate the mechanism; it is not presented as past client work. The same plan structure is what I adapt per client, with their real destinations, IDs and consent rules." },
+      planNoteLocal:"Honest scope: no GTM/GA4 ID is configured, so events stay in your browser, other destinations are design intent, and the server leg is simulated locally until sGTM/Stape runs on my own domain. Consent Mode v2 on this page is my own site implementation, built to demonstrate the mechanism; it is not presented as past client work.",
+      planNoteGtm:"Honest scope: the GTM container and GA4 property of this site are configured, and granted events are pushed to the dataLayer for collection. Other destinations in the plan are design intent, destination receipt is verified in GTM Preview and GA4 DebugView, and the server leg is simulated locally until sGTM/Stape runs on my own domain. Consent Mode v2 on this page is my own site implementation, built to demonstrate the mechanism; it is not presented as past client work.",
+      planNoteGa4:"Honest scope: the GA4 property of this site is configured, and granted events are pushed to the dataLayer for collection. Other destinations in the plan are design intent, destination receipt is verified in GA4 DebugView, and the server leg is simulated locally until sGTM/Stape runs on my own domain. Consent Mode v2 on this page is my own site implementation, built to demonstrate the mechanism; it is not presented as past client work." },
     pt:{ kicker:"07, Tracking Lab", head:"Loja demo, instrumentada de ponta a ponta",
       sub:"Uma loja fictícia construída só para provar a mensuração: navegue, adicione ao carrinho e feche a compra, depois abra o Inspector de Eventos ao Vivo e leia o payload exato de ecommerce do GA4 que cada passo gerou, retido com o consentimento desligado, liberado quando você aceita.",
       badge:"Demo, produtos fictícios, sem checkout real",
@@ -2400,11 +2449,15 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
       dupBtn:"Disparar a mesma compra de novo (teste de duplicado)",
       dupRejected:"Duplicado rejeitado: mesmo event_id e transaction_id do registro canônico. Nenhuma segunda compra foi enviada; a tentativa foi registrada como purchase_duplicate_rejected no inspector.",
       heldNote:"Consentimento desligado: a perna browser está retida neste aparelho e será liberada ao dataLayer se você aceitar o consentimento de analytics.",
-      sentNote:"Consentimento de analytics concedido: a perna browser foi enviada ao dataLayer (modo local até os IDs reais de GTM/GA4 serem configurados).",
+      sentNoteLocal:"Consentimento de analytics concedido: a perna browser foi enviada ao dataLayer em modo local, porque nenhum ID de GTM/GA4 está configurado.",
+      sentNoteGtm:"Consentimento de analytics concedido: a perna browser foi enviada ao dataLayer para o contêiner GTM configurado. O recebimento no destino é verificado no GTM Preview e no GA4 DebugView, não neste painel.",
+      sentNoteGa4:"Consentimento de analytics concedido: a perna browser foi enviada ao dataLayer para a propriedade GA4 configurada. O recebimento no destino é verificado no GA4 DebugView, não neste painel.",
       planKicker:"08, Tracking Lab", planHead:"O tracking plan por trás da demo",
       planSub:"A especificação que a loja demo implementa, escrita do jeito que eu entrego para a engenharia: gatilho, parâmetros obrigatórios, chave de deduplicação, regra de consentimento, destinos pretendidos e a checagem de QA que prova cada evento.",
       planCols:["Evento","Gatilho","Parâmetros obrigatórios","Chave de dedup","Consentimento","Destinos (plano)","Checagem de QA"],
-      planNote:"Escopo honesto: os destinos são intenção de desenho, não integrações vivas neste site, nenhum ID de GTM/GA4 está configurado neste protótipo ainda, e a perna server é simulada localmente até o sGTM/Stape rodar em domínio próprio. O Consent Mode v2 nesta página é implementação no meu próprio site, feita para demonstrar o mecanismo; não é apresentado como trabalho passado em cliente. A mesma estrutura de plano é o que adapto por cliente, com os destinos, IDs e regras de consentimento reais deles." }
+      planNoteLocal:"Escopo honesto: nenhum ID de GTM/GA4 está configurado, então os eventos ficam no seu navegador, os demais destinos são intenção de desenho, e a perna server é simulada localmente até o sGTM/Stape rodar em domínio próprio. O Consent Mode v2 nesta página é implementação no meu próprio site, feita para demonstrar o mecanismo; não é apresentado como trabalho passado em cliente.",
+      planNoteGtm:"Escopo honesto: o contêiner GTM e a propriedade GA4 deste site estão configurados, e eventos concedidos são enviados ao dataLayer para coleta. Os demais destinos do plano são intenção de desenho, o recebimento no destino é verificado no GTM Preview e no GA4 DebugView, e a perna server é simulada localmente até o sGTM/Stape rodar em domínio próprio. O Consent Mode v2 nesta página é implementação no meu próprio site, feita para demonstrar o mecanismo; não é apresentado como trabalho passado em cliente.",
+      planNoteGa4:"Escopo honesto: a propriedade GA4 deste site está configurada, e eventos concedidos são enviados ao dataLayer para coleta. Os demais destinos do plano são intenção de desenho, o recebimento no destino é verificado no GA4 DebugView, e a perna server é simulada localmente até o sGTM/Stape rodar em domínio próprio. O Consent Mode v2 nesta página é implementação no meu próprio site, feita para demonstrar o mecanismo; não é apresentado como trabalho passado em cliente." }
   };
   var PLAN = [
     { event:"view_item_list",
@@ -2430,21 +2483,21 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
       qa:{en:"value = price × quantity added; cart count increments by the same quantity", pt:"value = preço × quantidade adicionada; contador do carrinho sobe na mesma quantidade"} },
     { event:"view_cart",
       trigger:{en:"Cart view opened", pt:"Tela do carrinho aberta"},
-      params:"currency, value (cart total incl. shipping rule), items[]",
+      params:"currency, value (items subtotal, shipping excluded), items[]",
       dedup:{en:"event_id", pt:"event_id"},
       consent:{en:"Analytics, held until granted", pt:"Analytics, retido até conceder"},
       dest:"GA4 · Meta · Google Ads · TikTok",
-      qa:{en:"value equals the total rendered on screen, to the cent", pt:"value igual ao total renderizado na tela, ao centavo"} },
+      qa:{en:"value equals the items subtotal on screen, shipping excluded, to the cent", pt:"value igual ao subtotal dos itens na tela, sem frete, ao centavo"} },
     { event:"begin_checkout",
       trigger:{en:"Checkout opened from a non-empty cart", pt:"Checkout aberto a partir de carrinho não vazio"},
-      params:"currency, value, items[], shipping",
+      params:"currency, value (items subtotal, shipping excluded), items[], shipping",
       dedup:{en:"event_id", pt:"event_id"},
       consent:{en:"Analytics, held until granted", pt:"Analytics, retido até conceder"},
       dest:"GA4 · Meta (InitiateCheckout) · Google Ads · TikTok (InitiateCheckout)",
       qa:{en:"Never fires with an empty cart; value unchanged from view_cart", pt:"Nunca dispara com carrinho vazio; value igual ao do view_cart"} },
     { event:"purchase",
       trigger:{en:"Simulated order confirmation (in production: backend payment confirmation owns this event)", pt:"Confirmação do pedido simulado (em produção: a confirmação de pagamento no backend é dona deste evento)"},
-      params:"transaction_id (unique per order), event_id (shared browser/server), currency, value, shipping, items[]",
+      params:"transaction_id (unique per order), event_id (shared browser/server), currency, value (items subtotal, shipping and taxes excluded), shipping, items[]",
       dedup:{en:"event_id + transaction_id, second fire with either is rejected", pt:"event_id + transaction_id, segundo disparo com qualquer um é rejeitado"},
       consent:{en:"Analytics for GA4; marketing consent additionally gates ad-platform legs", pt:"Analytics para o GA4; consentimento de marketing adicionalmente controla as pernas de mídia"},
       dest:"GA4 · Meta CAPI (Purchase) · Google Ads (server-side) · TikTok Events API (CompletePayment)",
@@ -2454,6 +2507,10 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
   /* ---------- estado + UI ---------- */
   function lang(){ return (document.documentElement.getAttribute("lang")||"en").indexOf("pt")===0 ? "pt" : "en"; }
   function t(k){ return T[lang()][k] || T.en[k] || k; }
+  function modeSuffix(){
+    var mode = (window.TrackingLab && window.TrackingLab.mode) || "local";
+    return mode === "gtm" ? "Gtm" : (mode === "ga4" ? "Ga4" : "Local");
+  }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function money(cents){
@@ -2493,7 +2550,7 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
     document.getElementById("planKicker").textContent = t("planKicker");
     document.getElementById("planHead").textContent = t("planHead");
     document.getElementById("planSub").textContent = t("planSub");
-    document.getElementById("planNote").textContent = t("planNote");
+    document.getElementById("planNote").textContent = t("planNote" + modeSuffix());
     document.getElementById("planHeadRow").innerHTML =
       t("planCols").map(function(c){ return "<th>" + esc(c) + "</th>"; }).join("");
     document.getElementById("planBody").innerHTML = PLAN.map(function(r){
@@ -2611,7 +2668,7 @@ html[data-theme="dark"] .form-result .fr-icon{color:#30d158}
         '<span class="dedup-arrow" aria-hidden="true">→</span>' +
         leg(t("canonical") + " · " + t("oneConversion"), t("canonicalD"), "canonical") +
         "</div>" +
-        '<p class="dedup-status">' + esc(consentGranted() ? t("sentNote") : t("heldNote")) + "</p>" +
+        '<p class="dedup-status">' + esc(consentGranted() ? t("sentNote" + modeSuffix()) : t("heldNote")) + "</p>" +
         '<div class="store-actions"><button class="store-btn" type="button" data-act="duplicate">' +
         esc(t("dupBtn")) + "</button></div>" +
         (state.dupMessage
