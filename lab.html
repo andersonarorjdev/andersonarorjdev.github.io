@@ -241,7 +241,7 @@ html[data-theme="dark"] .form-status.err{color:#ff6961}
 .lab-btn:hover{filter:brightness(1.05);transform:translateY(-2px)}
 .lab-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#30d158;margin-right:9px;
   box-shadow:0 0 0 4px rgba(48,209,88,.18);vertical-align:2px}
-.cmp-banner{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:60;width:min(680px,calc(100vw - 32px));
+.cmp-banner{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:60;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   background:var(--glass);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);
   border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:26px 28px;
   transition:transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -299,7 +299,7 @@ html[data-theme="dark"] .evt-dest.held{color:#ffb340}html[data-theme="dark"] .ev
 .insp-foot button{border:1px solid var(--border);background:var(--surface);color:var(--accent);border-radius:980px;
   padding:8px 16px;font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit}
 .footer-privacy{border:none;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0}
-@media(max-width:700px){.inspector{right:16px;bottom:16px}.cmp-banner{bottom:16px;padding:22px}}
+@media(max-width:700px){.inspector{right:16px;bottom:16px}.cmp-banner{bottom:16px;padding:22px;max-height:calc(100dvh - 32px)}}
 
 /* ===== Tracking Lab camada 2: Attribution Simulator ===== */
 .attr-card{padding:clamp(28px,4vw,44px)}
@@ -1201,6 +1201,7 @@ img,svg,video,canvas{max-width:100%}
 <script>
 (function(){
   var btn=document.getElementById('themeBtn');
+  try{var savedTheme=localStorage.getItem('site-theme');if(savedTheme==='dark'||savedTheme==='light')document.documentElement.setAttribute('data-theme',savedTheme);}catch(e){}
   function current(){
     var t=document.documentElement.getAttribute('data-theme');
     if(t)return t;
@@ -1208,7 +1209,9 @@ img,svg,video,canvas{max-width:100%}
   }
   function label(){var pt2=(typeof lang!=='undefined'&&lang==='pt');btn.textContent=current()==='dark'?(pt2?'Claro':'Light'):(pt2?'Escuro':'Dark');btn.setAttribute('aria-label',pt2?'Alternar tema':'Toggle theme');}
   btn.addEventListener('click',function(){
-    document.documentElement.setAttribute('data-theme',current()==='dark'?'light':'dark');
+    var next=current()==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('site-theme',next);}catch(e){}
     label();
   });
   label();
