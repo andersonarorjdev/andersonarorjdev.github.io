@@ -962,7 +962,7 @@ img,svg,video,canvas{max-width:100%}
   var T = {
     en: { held:"held", sent:"pushed", local:"local mode", mode:"mode",
       analytics:"analytics", marketing:"marketing", granted:"granted", denied:"denied", undecided:"not chosen yet",
-      whyHeld:"Held on this device: analytics consent is off, so this event was not pushed to the dataLayer and nothing left your browser.",
+      whyHeld:"Held on this device: analytics consent is off, so this lab event was not pushed to the dataLayer. Google tags may still send a consent-state ping with no analytics storage.",
       whyLocal:"Pushed to the dataLayer in local mode. No GTM/GA4 ID is configured yet, so nothing left your browser.",
       whySent:"Pushed to the dataLayer with analytics consent granted. Destination receipt is not verified in this panel.",
       empty:"No events yet. Click a call to action, switch language or scroll to the diagnostic, each real interaction appears here.",
@@ -978,7 +978,7 @@ img,svg,video,canvas{max-width:100%}
       labBtn:"See live measurement", privacy:"Privacy preferences" },
     pt: { held:"retido", sent:"no dataLayer", local:"modo local", mode:"modo",
       analytics:"analytics", marketing:"marketing", granted:"concedido", denied:"negado", undecided:"ainda não escolhido",
-      whyHeld:"Retido neste aparelho: o consentimento de analytics está desligado, então o evento não foi para o dataLayer e nada saiu do seu navegador.",
+      whyHeld:"Retido neste aparelho: o consentimento de analytics está desligado, então este evento do lab não foi para o dataLayer. As tags do Google ainda podem enviar um ping de estado de consentimento, sem armazenamento de analytics.",
       whyLocal:"Enviado ao dataLayer em modo local. Nenhum ID de GTM/GA4 configurado ainda, então nada saiu do seu navegador.",
       whySent:"Enviado ao dataLayer com consentimento de analytics concedido. O recebimento no destino não é verificado neste painel.",
       empty:"Nenhum evento ainda. Clique num CTA, troque o idioma ou role até o diagnóstico, cada interação real aparece aqui.",
@@ -1012,6 +1012,9 @@ img,svg,video,canvas{max-width:100%}
       event_timestamp: new Date().toISOString(),
       page_location: location.href,
       page_title: document.title,
+      page_name: "home",
+      page_path: location.pathname,
+      section_name: (function(){var h=(location.hash||"").replace("#","");return h||"hero";})(),
       language: lang(),
       consent_analytics: c.analytics ? "granted" : "denied",
       consent_marketing: c.marketing ? "granted" : "denied"
@@ -2753,7 +2756,7 @@ img,svg,video,canvas{max-width:100%}
       transaction_id: transactionId,
       shipping: tot.shipping_cents/100,
       payment_type: pay ? pay.value : "demo_card",
-      demo_store: true
+      demo_store: true, traffic_type: "internal"
     });
     payload.event_id = eventId; /* mesmo event_id nas duas pernas */
     /* perna browser: mesmo gate de consentimento da camada 1 */
@@ -2778,7 +2781,7 @@ img,svg,video,canvas{max-width:100%}
       /* a tentativa é registrada, a compra NÃO é reenviada */
       track("purchase_duplicate_rejected", {
         duplicate_event_id:o.event_id, duplicate_transaction_id:o.transaction_id,
-        canonical_records:registry.records.length, demo_store:true });
+        canonical_records:registry.records.length, demo_store:true, traffic_type:"internal" });
       state.dupMessage = t("dupRejected");
     }
     render();
