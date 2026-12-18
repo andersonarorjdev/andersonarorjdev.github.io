@@ -854,7 +854,7 @@ img,svg,video,canvas{max-width:100%}
 <!-- ===== Tracking Lab: CMP + Live Event Inspector (camada 1) ===== -->
 <div class="cmp-banner" id="cmpBanner" role="dialog" aria-modal="false" aria-labelledby="cmpTitle" hidden>
   <h2 id="cmpTitle">Your consent, measured honestly</h2>
-  <p id="cmpText">This site measures its own traffic to demonstrate the work. Nothing is sent anywhere until you choose. Open the live inspector and watch exactly what happens with each choice.</p>
+  <p id="cmpText">This site measures its own traffic to demonstrate the work. Lab events stay on this device until you allow analytics. Google tags may send a consent-state ping with no analytics storage. Open the live inspector and watch exactly what happens with each choice.</p>
   <div class="cmp-prefs" id="cmpPrefs">
     <div class="cmp-row"><div><b id="cmpNecessaryT">Necessary</b><span id="cmpNecessaryD">Language, theme and your consent choice. Always on, stored only on this device.</span></div>
       <label class="switch"><input type="checkbox" checked disabled aria-label="Necessary"><i></i></label></div>
@@ -968,7 +968,7 @@ img,svg,video,canvas{max-width:100%}
       empty:"No events yet. Click a call to action, switch language or scroll to the diagnostic, each real interaction appears here.",
       events:"events", consent:"consent",
       cmpTitle:"Your consent, measured honestly",
-      cmpText:"This site measures its own traffic to demonstrate the work. Nothing is sent anywhere until you choose. Open the live inspector and watch exactly what happens with each choice.",
+      cmpText:"This site measures its own traffic to demonstrate the work. Lab events stay on this device until you allow analytics. Google tags may send a consent-state ping with no analytics storage. Open the live inspector and watch exactly what happens with each choice.",
       necessaryT:"Necessary", necessaryD:"Language, theme and your consent choice. Always on, stored only on this device.",
       analyticsT:"Analytics", analyticsD:"GA4 page and interaction events, so I can see which sections actually get read.",
       marketingT:"Marketing", marketingD:"Ad platform signals (Meta, Google Ads). No campaigns run from this site today.",
@@ -984,7 +984,7 @@ img,svg,video,canvas{max-width:100%}
       empty:"Nenhum evento ainda. Clique num CTA, troque o idioma ou role até o diagnóstico, cada interação real aparece aqui.",
       events:"eventos", consent:"consentimento",
       cmpTitle:"Seu consentimento, medido com honestidade",
-      cmpText:"Este site mede o próprio tráfego para demonstrar o trabalho. Nada é enviado para lugar nenhum até você escolher. Abra o inspector ao vivo e veja exatamente o que acontece com cada escolha.",
+      cmpText:"Este site mede o próprio tráfego para demonstrar o trabalho. Os eventos do lab ficam neste aparelho até você permitir analytics. As tags do Google podem enviar um ping de estado de consentimento, sem armazenamento de analytics. Abra o inspector ao vivo e veja exatamente o que acontece com cada escolha.",
       necessaryT:"Necessários", necessaryD:"Idioma, tema e sua escolha de consentimento. Sempre ativos, guardados só neste aparelho.",
       analyticsT:"Analytics", analyticsD:"Eventos de página e interação do GA4, para eu ver quais seções são realmente lidas.",
       marketingT:"Marketing", marketingD:"Sinais para plataformas de mídia (Meta, Google Ads). Nenhuma campanha roda a partir deste site hoje.",
@@ -998,6 +998,13 @@ img,svg,video,canvas{max-width:100%}
 
   /* ---------- dataLayer desenhado + fila local + inspector ---------- */
   var seq = 0, log = [], heldQueue = [];
+  window.__visibleSection = "hero";
+  if ("IntersectionObserver" in window) {
+    var __secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting && en.target.id) window.__visibleSection = en.target.id; });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("section[id], header[id], main[id]").forEach(function(el){ __secObs.observe(el); });
+  }
   function uuid(){
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
@@ -1014,7 +1021,7 @@ img,svg,video,canvas{max-width:100%}
       page_title: document.title,
       page_name: "home",
       page_path: location.pathname,
-      section_name: (function(){var h=(location.hash||"").replace("#","");return h||"hero";})(),
+      section_name: (window.__visibleSection||"hero"),
       language: lang(),
       consent_analytics: c.analytics ? "granted" : "denied",
       consent_marketing: c.marketing ? "granted" : "denied"
@@ -2363,7 +2370,7 @@ img,svg,video,canvas{max-width:100%}
     var items = ga4Items(cart, lang);
     /* GA4 value excludes shipping and taxes; shipping travels in its own field. */
     var value = totals.subtotal_cents/100;
-    var payload = { currency:CURRENCY, value:value, items:items,
+    var payload = { demo_store:true, traffic_type:"internal", currency:CURRENCY, value:value, items:items,
       /* espelho no objeto ecommerce, padrão dataLayer/GTM */
       ecommerce:{ currency:CURRENCY, value:value, items:items } };
     if (extra) Object.keys(extra).forEach(function(k){
@@ -2709,7 +2716,7 @@ img,svg,video,canvas{max-width:100%}
     var all = {}; PRODUCTS.forEach(function(p){ all[p.item_id]=1; });
     var items = ga4Items(all, lang());
     var value = items.reduce(function(s,i){ return s+i.price; }, 0);
-    track("view_item_list", { currency:CURRENCY, value:Math.round(value*100)/100, items:items,
+    track("view_item_list", { demo_store:true, traffic_type:"internal", currency:CURRENCY, value:Math.round(value*100)/100, items:items,
       item_list_id:"demo_store_home", item_list_name:"Demo store, fictional products",
       ecommerce:{ currency:CURRENCY, value:Math.round(value*100)/100, items:items,
                   item_list_id:"demo_store_home", item_list_name:"Demo store, fictional products" } });
@@ -2720,7 +2727,7 @@ img,svg,video,canvas{max-width:100%}
     var added = {}; added[id]=qty;
     var items = ga4Items(added, lang());
     var value = p.price_cents*qty/100;
-    track("add_to_cart", { currency:CURRENCY, value:value, items:items,
+    track("add_to_cart", { demo_store:true, traffic_type:"internal", currency:CURRENCY, value:value, items:items,
       ecommerce:{ currency:CURRENCY, value:value, items:items } });
     render();
   }
@@ -2729,7 +2736,7 @@ img,svg,video,canvas{max-width:100%}
     state.view="detail"; state.detailId=id; state.detailQty=1;
     var one = {}; one[id]=1;
     var items = ga4Items(one, lang());
-    track("view_item", { currency:CURRENCY, value:p.price_cents/100, items:items,
+    track("view_item", { demo_store:true, traffic_type:"internal", currency:CURRENCY, value:p.price_cents/100, items:items,
       ecommerce:{ currency:CURRENCY, value:p.price_cents/100, items:items } });
     render();
   }
